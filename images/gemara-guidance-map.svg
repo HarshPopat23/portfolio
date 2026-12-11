@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="768" height="960" viewBox="0 0 768 960" role="img" aria-labelledby="title desc">
+<title id="title">A handbook for a better future</title><desc id="desc">A Guidance Catalog connects the outcome we want, why it matters, and suggestions that help us get there.</desc>
+<rect width="768" height="960" fill="#f8f4e9"/><path d="M60 68H708M60 886H708" stroke="#c9c5b9"/>
+<text x="64" y="110" font-family="monospace" font-size="17" fill="#2f55d4" letter-spacing="3">FIELD NOTES / GEMARA</text>
+<text x="62" y="204" font-family="Georgia,serif" font-size="66" fill="#17243b">Good guidance.</text>
+<text x="62" y="278" font-family="Georgia,serif" font-size="66" font-style="italic" fill="#2f55d4">A clear direction.</text>
+<rect x="118" y="342" width="532" height="455" rx="12" fill="#e5e5dc"/>
+<rect x="102" y="326" width="532" height="455" rx="12" fill="#fffef9" stroke="#bcc4d4" stroke-width="2"/>
+<path d="M138 326V781" stroke="#d0d9ef" stroke-width="2"/>
+<text x="166" y="388" font-family="monospace" font-size="18" fill="#667186">THE CLUB HANDBOOK</text>
+<g font-family="sans-serif"><rect x="166" y="422" width="424" height="83" rx="7" fill="#eaf0fd"/><text x="185" y="454" font-size="15" fill="#2f55d4">01 / OBJECTIVE</text><text x="185" y="483" font-size="22" fill="#17243b">What do we want?</text>
+<path d="M378 506V531" stroke="#7d92b7" stroke-width="2"/>
+<rect x="166" y="532" width="424" height="83" rx="7" fill="#f0f2ee"/><text x="185" y="564" font-size="15" fill="#3b695b">02 / RATIONALE</text><text x="185" y="593" font-size="22" fill="#17243b">Why does it matter?</text>
+<path d="M378 616V641" stroke="#7d92b7" stroke-width="2"/>
+<rect x="166" y="642" width="424" height="83" rx="7" fill="#f7efdf"/><text x="185" y="674" font-size="15" fill="#826034">03 / RECOMMENDATIONS</text><text x="185" y="703" font-size="22" fill="#17243b">What could help?</text></g>
+<text x="64" y="852" font-family="monospace" font-size="18" fill="#58647a">A BEGINNER'S GUIDE / HARSH POPAT</text>
+</svg>
