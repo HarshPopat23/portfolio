@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Understanding Gemara Guidance Catalogs | Harsh Popat</title>
+  <meta name="description" content="A beginner-friendly guide to every Gemara Guidance Catalog field, with a robotics-club analogy, YAML examples, and official references.">
+  <link rel="canonical" href="https://harshpopat.vercel.app/gemara-guidance-catalog.html">
+  <meta property="og:title" content="Understanding Gemara Guidance Catalogs | Harsh Popat">
+  <meta property="og:description" content="A beginner-friendly guide to every Gemara Guidance Catalog field, with a robotics-club analogy, YAML examples, and official references.">
+  <meta property="og:url" content="https://harshpopat.vercel.app/gemara-guidance-catalog.html">
+  <meta property="og:type" content="article">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="gemara-guidance.css">
+</head>
+<body class="gemara-page">
+<a class="guide-skip" href="#article">Skip to article</a>
+<header class="site-header" id="top">
+  <div class="header-inner">
+    <a href="index.html" class="logo">Harsh Popat<span class="logo-dot">.</span></a>
+    <nav class="nav" id="nav" aria-label="Main navigation">
+      <a href="about.html">About</a>
+      <a href="open-source.html">Open Source</a>
+      <a href="projects.html">Projects</a>
+      <a href="skills.html">Skills</a>
+      <a href="achievements.html">Achievements</a>
+      <a href="writings.html" aria-current="location">Writings</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <a href="Harsh_Popat_Resume.pdf" class="btn btn-ghost" download>Resume</a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+<main id="article" tabindex="-1">
+  <div class="guide-wrap">
+    <a class="guide-back" href="writings.html">← Back to Writings</a>
+    <header class="guide-hero">
+      <div>
+        <p class="guide-kicker">FIELD NOTES / GEMARA</p>
+        <h1>Understanding Gemara<br><em>Guidance Catalogs.</em></h1>
+        <p class="guide-deck">A plan for the future, written so people and tools can follow it. Every field explained through one school robotics club.</p>
+        <p class="guide-meta">By Harsh Popat <span aria-hidden="true">/</span> <time datetime="2026-12-11">11 December 2026</time> <span aria-hidden="true">/</span> 22 min read</p>
+        <div class="guide-actions"><a href="#start-here" class="btn btn-primary">Start reading ↓</a><a href="examples/robotics-guidance.yaml" class="btn btn-outline" download>Download the YAML</a></div>
+      </div>
+      <figure class="guide-overview">
+        <span class="guide-label">ONE HANDBOOK. THREE QUESTIONS.</span>
+        <ol><li><span>01</span><div><strong>What do we want?</strong><p>An objective gives direction.</p></div></li><li><span>02</span><div><strong>Why does it matter?</strong><p>Rationale preserves the reason.</p></div></li><li><span>03</span><div><strong>How can we help?</strong><p>Recommendations suggest a path.</p></div></li></ol>
+        <figcaption>The outcome comes before the implementation.</figcaption>
+      </figure>
+    </header>
+    <div class="guide-layout">
+      <aside class="guide-sidebar">
+        <details class="guide-contents" open>
+          <summary>In this guide <span>9 chapters</span></summary>
+          <nav aria-label="Article chapters"><ol><li><a href="#start-here"><span>01</span> Start with a handbook</a></li>
+<li><a href="#catalog-identity"><span>02</span> Give the catalog an identity</a></li>
+<li><a href="#organize"><span>03</span> Organize the guidance</a></li>
+<li><a href="#guidelines"><span>04</span> Design a useful guideline</a></li>
+<li><a href="#relationships"><span>05</span> Connect related ideas</a></li>
+<li><a href="#lifecycle"><span>06</span> Keep guidance current</a></li>
+<li><a href="#exemptions"><span>07</span> Explain the exceptions</a></li>
+<li><a href="#complete-example"><span>08</span> Build the complete example</a></li>
+<li><a href="#validation"><span>09</span> Check structure and meaning</a></li></ol></nav>
+        </details>
+        <p class="guide-sidebar-note">Read straight through, or jump to the field you need.<br><a href="#complete-example">Go to the complete YAML →</a></p>
+      </aside>
+      <article class="guide-content" aria-label="Guidance Catalog explained">
+<section id="start-here" class="guide-chapter" aria-labelledby="start-here-heading"><h2 id="start-here-heading">01 / Start with a handbook</h2><p>Imagine your school is starting a robotics club.</p>
+<p>The club has shared laptops, robot designs, photographs, and
+competition notes. You want the next group of students to inherit
+something useful instead of a folder full of mysterious files.</p>
+<p>You write down three things:</p>
+<ul>
+<li>What should the club protect?</li>
+<li>What good outcomes should it aim for?</li>
+<li>Why do those outcomes matter?</li>
+</ul>
+<p>You do not yet know which laptops next year's students will use,
+which storage service they will choose, or how their robot will
+work.</p>
+<p>You can still give them useful direction.</p>
+<p>That is the kind of problem a <strong>Gemara Guidance
+Catalog</strong> helps organize: describing desired outcomes and the
+reasoning behind them without needing to know every implementation
+detail in advance.</p>
+<p>In this post, we will build a fictional robotics-club example and use
+it to understand every field in the Guidance Catalog reference. The
+example is a teaching device, not an official Gemara catalog.</p>
+<p>The schema is marked Experimental. Examples here use the <a href="https://github.com/gemaraproj/gemara/blob/v1.6.0/guidancecatalog.cue">v1.6.0
+Guidance Catalog schema</a> as a fixed reference. Keep that version in
+mind when comparing with changing website documentation.</p>
+<h3 id="first-unpack-the-name">First, unpack the name.</h3>
+<p>A catalog is an organized collection of related entries. A library
+catalog helps you locate books. A Guidance Catalog helps you locate
+related pieces of direction.</p>
+<p>Guidance describes an outcome worth working toward. For example:</p>
+<blockquote>
+<p>Club members should be able to recover important robot designs after
+a laptop is lost.</p>
+</blockquote>
+<p>This leaves room for different implementations. One club might use a
+managed storage service. Another might use a server maintained by the
+school.</p>
+<p>“Use this exact storage product and run this command every Friday” is
+much closer to an implementation procedure.</p>
+<p>A Guidance Catalog gives people a structured place to explain the
+intended future. More specific controls, policies, and evaluations can
+connect to that intent later. The <a href="https://gemara.openssf.org/model/02-definitions.html">Gemara
+definitions</a> explain these terms in the wider model.</p>
+<h3 id="before-reading-the-fields-learn-four-small-building-blocks">Before
+reading the fields, learn four small building blocks.</h3>
+<div class="guide-table" role="region" tabindex="0" aria-label="Reference table; scroll horizontally if needed"><table>
+<thead>
+<tr class="header">
+<th scope="col">Term</th>
+<th scope="col">Meaning</th>
+<th scope="col">Everyday comparison</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>string</code></td>
+<td>A piece of text, such as <code>Protect robot designs</code>.</td>
+<td>One written label.</td>
+</tr>
+<tr class="even">
+<td><code>object</code></td>
+<td>Named fields collected together.</td>
+<td>A contact card containing a name and address.</td>
+</tr>
+<tr class="odd">
+<td><code>array</code></td>
+<td>A list of entries.</td>
+<td>A shopping list.</td>
+</tr>
+<tr class="even">
+<td>Required</td>
+<td>The containing structure needs this field.</td>
+<td>A form that needs your name before it can be complete.</td>
+</tr>
+</tbody>
+</table>
+</div><p>In YAML, indentation shows which fields belong together. A dash
+starts a list entry:</p>
+<div class="guide-code"><div class="guide-code-bar"><span>YAML / example fragment</span><button type="button" class="copy-code" data-code="code-1" hidden="hidden" aria-label="Copy example 1">Copy</button></div><pre class="yaml" tabindex="0" aria-label="YAML example; scroll horizontally if needed"><code class="language-yaml" id="code-1"><span class="nt">rationale</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">goals</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Recover important robot designs.</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Keep the club working after a laptop failure.</span>
+<span class="w">  </span><span class="nt">importance</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Losing the only copy could end weeks of work.</span>
+</code></pre>
+</div><p>Here, <code>rationale</code> contains an object. <code>goals</code>
+contains an array of strings. <code>importance</code> contains one
+string.</p>
+<p>An optional object can have required fields inside it. You may omit
+the entire <code>rationale</code> object. If you include it, both
+<code>goals</code> and <code>importance</code> must satisfy its
+definition.</p>
+<p>Think of an optional emergency-contact form: submitting the form may
+be optional, but a submitted form still needs enough information to be
+useful.</p>
+<h3 id="the-catalog-is-the-whole-handbook">The catalog is the whole
+handbook.</h3>
+<p>The outer <code>GuidanceCatalog</code> contains the document's
+identity, organization, content, and relationships to other
+documents.</p>
+<div class="guide-table" role="region" tabindex="0" aria-label="Reference table; scroll horizontally if needed"><table>
+<thead>
+<tr class="header">
+<th scope="col">Field</th>
+<th scope="col">Role in the handbook</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>metadata</code></td>
+<td>Its identity card.</td>
+</tr>
+<tr class="even">
+<td><code>title</code></td>
+<td>The name on its cover.</td>
+</tr>
+<tr class="odd">
+<td><code>type</code></td>
+<td>The category of guidance it contains.</td>
+</tr>
+<tr class="even">
+<td><code>front-matter</code></td>
+<td>Its introduction.</td>
+</tr>
+<tr class="odd">
+<td><code>groups</code></td>
+<td>Its subject sections.</td>
+</tr>
+<tr class="even">
+<td><code>guidelines</code></td>
+<td>Its individual pieces of guidance.</td>
+</tr>
+<tr class="odd">
+<td><code>extends</code></td>
+<td>Earlier catalogs it builds upon.</td>
+</tr>
+<tr class="even">
+<td><code>imports</code></td>
+<td>Structured references bringing other material into the catalog's
+relationships.</td>
+</tr>
+<tr class="odd">
+<td><code>exemptions</code></td>
+<td>Situations where the whole catalog does not apply.</td>
+</tr>
+</tbody>
+</table>
+</div><p>The first three are required in the schema reference. Other
+conditions can still make additional fields necessary. In the pinned
+schema, including guidelines requires declared groups, and each
+guideline must name one of them.</p>
+</section>
+<section id="catalog-identity" class="guide-chapter" aria-labelledby="catalog-identity-heading"><h2 id="catalog-identity-heading">02 / Give the catalog an identity</h2><h3 id="metadata-give-the-handbook-an-identity-card"><code>metadata</code>:
+give the handbook an identity card.</h3>
+<p>A title is useful to people, but it is not enough to identify a
+document reliably.</p>
+<p>Two schools could both publish “Robotics Club Guidance.” A tool needs
+a clearer identity and version context.</p>
+<div class="guide-code"><div class="guide-code-bar"><span>YAML / example fragment</span><button type="button" class="copy-code" data-code="code-2" hidden="hidden" aria-label="Copy example 2">Copy</button></div><pre class="yaml" tabindex="0" aria-label="YAML example; scroll horizontally if needed"><code class="language-yaml" id="code-2"><span class="nt">metadata</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CLUB.ROBOTICS.GUIDANCE</span>
+<span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">GuidanceCatalog</span>
+<span class="w">  </span><span class="nt">gemara-version</span><span class="p">:</span><span class="w"> </span><span class="s">"1.6.0"</span>
+<span class="w">  </span><span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="s">"0.1.0"</span>
+<span class="w">  </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Guidance for protecting a school robotics club's shared work.</span>
+<span class="w">  </span><span class="nt">author</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">robotics-club</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Robotics Club</span>
+<span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Human</span>
+</code></pre>
+</div><p>Read it as a small identity card:</p>
+<ul>
+<li><code>id</code> gives this artifact a referenceable identifier. The
+spelling here is our example convention, not a universal naming
+rule.</li>
+<li><code>metadata.type</code> says which Gemara artifact this is: a
+<code>GuidanceCatalog</code>.</li>
+<li><code>gemara-version</code> declares the specification version the
+artifact is written against.</li>
+<li><code>version</code> tracks the edition of our own catalog. Our
+edition <code>0.1.0</code> is different from Gemara's
+<code>1.6.0</code>.</li>
+<li><code>description</code> explains the document's purpose and
+scope.</li>
+<li><code>author</code> identifies its responsible author. Here,
+<code>Human</code> distinguishes human authorship from a software actor;
+it is a schema category.</li>
+</ul>
+<p>The metadata definition requires more than an arbitrary object. Its
+fields have their own rules. Optional metadata can also describe
+publication dates, draft status, applicability groups, and referenced
+documents. See the <a href="https://gemara.openssf.org/schema/metadata.html">Metadata
+reference</a>.</p>
+<h3 id="title-write-a-useful-cover-label"><code>title</code>: write a
+useful cover label.</h3>
+<div class="guide-code"><div class="guide-code-bar"><span>YAML / example fragment</span><button type="button" class="copy-code" data-code="code-3" hidden="hidden" aria-label="Copy example 3">Copy</button></div><pre class="yaml" tabindex="0" aria-label="YAML example; scroll horizontally if needed"><code class="language-yaml" id="code-3"><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Protecting Our Robotics Club's Work</span>
+</code></pre>
+</div><p>A good title lets someone decide whether to keep reading.</p>
+<p>“Document 7” identifies almost nothing. “Protecting Our Robotics
+Club's Work” tells readers the subject immediately.</p>
+<p>The title is for recognition. The metadata ID is for reference.
+Changing a title should not be confused with deciding how to manage the
+document's identity.</p>
+<h3 id="type-describe-the-guidance-s-intent"><code>type</code>: describe
+the guidance's intent.</h3>
+<p>There are two different <code>type</code> fields in our example:</p>
+<div class="guide-code"><div class="guide-code-bar"><span>YAML / example fragment</span><button type="button" class="copy-code" data-code="code-4" hidden="hidden" aria-label="Copy example 4">Copy</button></div><pre class="yaml" tabindex="0" aria-label="YAML example; scroll horizontally if needed"><code class="language-yaml" id="code-4"><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Best Practice</span>
+<span class="nt">metadata</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">GuidanceCatalog</span>
+</code></pre>
+</div><p>This fragment is not a complete catalog. It shows the
+distinction:</p>
+<ul>
+<li><code>metadata.type</code> answers, “What kind of Gemara artifact is
+this?”</li>
+<li>The outer <code>type</code> answers, “What category of guidance does
+it contain?”</li>
+</ul>
+<p>The pinned <code>GuidanceType</code> definition permits
+<code>Standard</code>, <code>Regulation</code>,
+<code>Best Practice</code>, and <code>Framework</code>.</p>
+<p>For our fictional club, <code>Best Practice</code> is a suitable
+teaching choice.</p>
+<p>Selecting <code>Regulation</code> would not magically turn the club
+handbook into law. The field describes the document's category; its
+authority depends on the real source and context.</p>
+<h3 id="front-matter-welcome-the-reader"><code>front-matter</code>:
+welcome the reader.</h3>
+<div class="guide-code"><div class="guide-code-bar"><span>YAML / example fragment</span><button type="button" class="copy-code" data-code="code-5" hidden="hidden" aria-label="Copy example 5">Copy</button></div><pre class="yaml" tabindex="0" aria-label="YAML example; scroll horizontally if needed"><code class="language-yaml" id="code-5"><span class="nt">front-matter</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">  </span><span class="no">This handbook helps club members protect their shared work.</span>
+<span class="w">  </span><span class="no">Choose methods that suit the school's systems and resources.</span>
+</code></pre>
+</div><p>The vertical bar preserves a multi-line block of text in YAML.</p>
+<p>This field provides introductory text for rendering: for example, a
+tool turning the catalog into a readable web page or document.</p>
+<p>It is the welcome page, not a substitute for structured guidelines. A
+renderer can present it, but the text does not become an automated check
+merely because it appears in a catalog.</p>
+</section>
+<section id="organize" class="guide-chapter" aria-labelledby="organize-heading"><h2 id="organize-heading">03 / Organize the guidance</h2><h3 id="groups-organize-subjects-not-applicability"><code>groups</code>:
+organize subjects, not applicability.</h3>
+<div class="guide-code"><div class="guide-code-bar"><span>YAML / example fragment</span><button type="button" class="copy-code" data-code="code-6" hidden="hidden" aria-label="Copy example 6">Copy</button></div><pre class="yaml" tabindex="0" aria-label="YAML example; scroll horizontally if needed"><code class="language-yaml" id="code-6"><span class="nt">groups</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CLUB.RECOVERY</span>
+<span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Keeping work recoverable</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Guidance about preserving and recovering important club work.</span>
+</code></pre>
+</div><p>A group is like a labeled shelf. A guideline points to that shelf
+using its ID.</p>
+<p>The Group structure has an <code>id</code>, a <code>title</code>, and
+a <code>description</code>. One identifies the shelf, one labels it, and
+one explains what belongs there.</p>
+<p>Do not confuse subject groups with applicability groups. “Keeping
+work recoverable” tells us what a guideline discusses. “Shared devices”
+tells us the context in which it applies.</p>
+<h3 id="guidelines-put-individual-pieces-of-guidance-on-those-shelves"><code>guidelines</code>:
+put individual pieces of guidance on those shelves.</h3>
+<p>A catalog is the whole handbook. A guideline is one entry inside
+it.</p>
+<div class="guide-code"><div class="guide-code-bar"><span>YAML / example fragment</span><button type="button" class="copy-code" data-code="code-7" hidden="hidden" aria-label="Copy example 7">Copy</button></div><pre class="yaml" tabindex="0" aria-label="YAML example; scroll horizontally if needed"><code class="language-yaml" id="code-7"><span class="nt">guidelines</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CLUB.GD01</span>
+<span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Keep important designs recoverable</span>
+<span class="w">    </span><span class="nt">group</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CLUB.RECOVERY</span>
+<span class="w">    </span><span class="nt">objective</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Club members can recover important designs after losing a laptop.</span>
+<span class="w">    </span><span class="nt">state</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Active</span>
+</code></pre>
+</div><p>This is a catalog fragment. Its group must be declared in the
+containing catalog.</p>
+<p>The required core fields in the Guideline reference are
+<code>group</code>, <code>id</code>, <code>objective</code>, and
+<code>title</code>. We write <code>state</code> explicitly as well,
+rather than relying on a default.</p>
+<p>Now we can build the entry one idea at a time.</p>
+</section>
+<section id="guidelines" class="guide-chapter" aria-labelledby="guidelines-heading"><h2 id="guidelines-heading">04 / Design a useful guideline</h2><h3 id="id-give-the-guideline-a-dependable-handle"><code>id</code>: give
+the guideline a dependable handle.</h3>
+<p><code>CLUB.GD01</code> works like a book's catalog number. Other
+entries can refer to it without copying its entire text.</p>
+<p>An ID should identify the entry, not explain every detail about it.
+The title and objective do that work.</p>
+<p>Guideline IDs must be unique within the catalog. If two different
+entries share an ID, a reference becomes ambiguous: which entry did the
+author mean?</p>
+<p>When guidance changes substantially, decide deliberately whether an
+existing ID still represents the same guidance or a replacement needs a
+new identity.</p>
+<h3 id="title-make-the-entry-recognizable"><code>title</code>: make the
+entry recognizable.</h3>
+<p>“Keep important designs recoverable” is a compact label.</p>
+<p>It helps readers scan the document, just as chapter titles help you
+find a particular lesson.</p>
+<p>A title need not contain every condition. Keep the main intent in the
+objective and the supporting detail in the appropriate fields.</p>
+<h3 id="group-name-the-subject-shelf"><code>group</code>: name the
+subject shelf.</h3>
+<div class="guide-code"><div class="guide-code-bar"><span>YAML / example fragment</span><button type="button" class="copy-code" data-code="code-8" hidden="hidden" aria-label="Copy example 8">Copy</button></div><pre class="yaml" tabindex="0" aria-label="YAML example; scroll horizontally if needed"><code class="language-yaml" id="code-8"><span class="nt">group</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CLUB.RECOVERY</span>
+</code></pre>
+</div><p>This points to a group declaration. It does not create a new group
+automatically.</p>
+<p>Writing <code>CLUB.RECOVRY</code> by mistake is like telling someone
+to find a book on a shelf whose label does not exist. The pinned schema
+checks this connection.</p>
+<h3 id="objective-explain-the-outcome-you-want"><code>objective</code>:
+explain the outcome you want.</h3>
+<div class="guide-code"><div class="guide-code-bar"><span>YAML / example fragment</span><button type="button" class="copy-code" data-code="code-9" hidden="hidden" aria-label="Copy example 9">Copy</button></div><pre class="yaml" tabindex="0" aria-label="YAML example; scroll horizontally if needed"><code class="language-yaml" id="code-9"><span class="nt">objective</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Club members can recover important designs after losing a laptop.</span>
+</code></pre>
+</div><p>Compare two sentences:</p>
+<ul>
+<li>Outcome: “Members can recover important designs.”</li>
+<li>Implementation: “Buy storage product X.”</li>
+</ul>
+<p>The first describes what success should achieve. The second chooses
+one possible method.</p>
+<p>Separating them lets future students change tools without losing the
+reason for the guidance.</p>
+<p>One objective can cover several related statements. That does not
+make it a container for unrelated ambitions. “Recover designs and
+organize the annual picnic” would mix different concerns.</p>
+<h3 id="applicability-explain-when-this-guideline-matters"><code>applicability</code>:
+explain when this guideline matters.</h3>
+<div class="guide-code"><div class="guide-code-bar"><span>YAML / example fragment</span><button type="button" class="copy-code" data-code="code-10" hidden="hidden" aria-label="Copy example 10">Copy</button></div><pre class="yaml" tabindex="0" aria-label="YAML example; scroll horizontally if needed"><code class="language-yaml" id="code-10"><span class="nt">applicability</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">shared-devices</span>
+</code></pre>
+</div><p>This says the guideline applies in a particular context. It is like a
+school instruction labeled “For shared classroom equipment.”</p>
+<p>Declare such labels in metadata when using declared applicability
+groups:</p>
+<div class="guide-code"><div class="guide-code-bar"><span>YAML / example fragment</span><button type="button" class="copy-code" data-code="code-11" hidden="hidden" aria-label="Copy example 11">Copy</button></div><pre class="yaml" tabindex="0" aria-label="YAML example; scroll horizontally if needed"><code class="language-yaml" id="code-11"><span class="nt">metadata</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">applicability-groups</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">shared-devices</span>
+<span class="w">      </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Shared devices</span>
+<span class="w">      </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Devices used by more than one club member.</span>
+</code></pre>
+</div><p>This is another fragment, not complete metadata.</p>
+<p>A label does not detect a real laptop or inspect its configuration.
+The consuming workflow needs to know which context it is working in. Do
+not assume that omitting the field means “never applies”; interpretation
+needs the surrounding workflow's rules.</p>
+<h3 id="rationale-preserve-the-reasoning-behind-the-guidance"><code>rationale</code>:
+preserve the reasoning behind the guidance.</h3>
+<p>An objective says what we want. A rationale explains why we care.</p>
+<div class="guide-code"><div class="guide-code-bar"><span>YAML / example fragment</span><button type="button" class="copy-code" data-code="code-12" hidden="hidden" aria-label="Copy example 12">Copy</button></div><pre class="yaml" tabindex="0" aria-label="YAML example; scroll horizontally if needed"><code class="language-yaml" id="code-12"><span class="nt">rationale</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">goals</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Restore important design files after a device is lost.</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Keep members from repeating work that has already been completed.</span>
+<span class="w">  </span><span class="nt">importance</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A lost laptop should not erase weeks of shared effort.</span>
+</code></pre>
+</div><p><code>goals</code> is a required list of outcomes when rationale is
+present. It can make a broad objective easier to discuss.</p>
+<p><code>importance</code> is a required explanation of why those
+outcomes matter.</p>
+<p>Imagine finding an old note saying “Keep a spare key” without knowing
+which door it opens. Rationale preserves the missing context so future
+maintainers can decide whether the guidance still makes sense.</p>
+<h3 id="recommendations-offer-helpful-methods-without-silently-making-them-mandatory"><code>recommendations</code>:
+offer helpful methods without silently making them mandatory.</h3>
+<div class="guide-code"><div class="guide-code-bar"><span>YAML / example fragment</span><button type="button" class="copy-code" data-code="code-13" hidden="hidden" aria-label="Copy example 13">Copy</button></div><pre class="yaml" tabindex="0" aria-label="YAML example; scroll horizontally if needed"><code class="language-yaml" id="code-13"><span class="nt">recommendations</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Keep another copy of important designs in school-approved storage.</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Practise restoring a design before an important competition.</span>
+</code></pre>
+</div><p>These are non-binding suggestions in this schema.</p>
+<p>Think of a coach saying, “You could practise this way.” The
+suggestion helps you achieve an outcome without claiming it is the only
+acceptable method.</p>
+<p>Do not treat a recommendation as proof that a particular tool was
+installed or a task was performed. A list of suggestions contains no
+execution evidence.</p>
+<h3 id="statements-divide-one-guideline-into-addressable-parts"><code>statements</code>:
+divide one guideline into addressable parts.</h3>
+<div class="guide-code"><div class="guide-code-bar"><span>YAML / example fragment</span><button type="button" class="copy-code" data-code="code-14" hidden="hidden" aria-label="Copy example 14">Copy</button></div><pre class="yaml" tabindex="0" aria-label="YAML example; scroll horizontally if needed"><code class="language-yaml" id="code-14"><span class="nt">statements</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CLUB.GD01.S01</span>
+<span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Keep a usable copy</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Maintain a recoverable copy of important design files.</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CLUB.GD01.S02</span>
+<span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Know how to recover it</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Make the recovery procedure understandable to another club member.</span>
+<span class="w">    </span><span class="nt">recommendations</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Write the recovery steps in the club handbook.</span>
+</code></pre>
+</div><p>Each Statement requires an <code>id</code> and <code>text</code>. Its
+<code>title</code> and <code>recommendations</code> are optional.</p>
+<p>The ID lets someone refer to one part. The text contains that part's
+meaning. A title makes it easier to scan. Recommendations suggest ways
+to address it.</p>
+<p>The statements apply together. They are not a menu where students
+choose whichever item is easiest.</p>
+<p>Splitting an existing guideline into statements does not, by itself,
+increase its strictness. It organizes the guidance into smaller pieces.
+If the author inserts a new obligation while splitting it, that is a
+content change, not a magical property of the Statement structure.</p>
+</section>
+<section id="relationships" class="guide-chapter" aria-labelledby="relationships-heading"><h2 id="relationships-heading">05 / Connect related ideas</h2><h3 id="principles-connect-the-guideline-to-the-values-behind-it"><code>principles</code>:
+connect the guideline to the values behind it.</h3>
+<p>A club might have a principle such as “Protect the effort of every
+member.” Recoverable designs support that principle.</p>
+<p>The <code>principles</code> field records relationships to principle
+entries using <code>MultiEntryMapping</code> structures.</p>
+<p>This is more precise than adding a casual sentence saying “related to
+our principles.” Tools can work with the structured relationship,
+provided they understand the referenced artifacts and mapping rules.</p>
+<p>A relationship is not proof of complete coverage. Explaining how the
+guideline supports the principle remains useful.</p>
+<h3 id="vectors-connect-guidance-to-ways-harm-can-happen"><code>vectors</code>:
+connect guidance to ways harm can happen.</h3>
+<p>In security, an attack vector is a way an attacker might reach or
+affect something. A deceptive message that tricks a student into
+entering credentials on a fake sign-in page is a familiar example.</p>
+<p>The <code>vectors</code> field connects a guideline to relevant
+vector entries through <code>MultiEntryMapping</code> structures.</p>
+<p>Use this relationship where it fits the guidance. A fictional backup
+example does not need a made-up attack-vector mapping just to fill a
+field.</p>
+<p>The YAML field is <code>vectors</code>. The descriptive prose in the
+schema reference says “vector-mappings,” but that wording is not a
+different field name to invent.</p>
+<h3 id="understand-the-three-mapping-shapes-before-using-them">Understand
+the three mapping shapes before using them.</h3>
+<p>A reference is like a library address: you may need the book, the
+edition, and the specific chapter.</p>
+<div class="guide-table" role="region" tabindex="0" aria-label="Reference table; scroll horizontally if needed"><table>
+<thead>
+<tr class="header">
+<th scope="col">Mapping type</th>
+<th scope="col">What it identifies</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>ArtifactMapping</code></td>
+<td>A referenced artifact relationship, using
+<code>reference-id</code>.</td>
+</tr>
+<tr class="even">
+<td><code>EntryMapping</code></td>
+<td>A specific entry, using <code>reference-id</code> and
+<code>entry-id</code>.</td>
+</tr>
+<tr class="odd">
+<td><code>MultiEntryMapping</code></td>
+<td>A relationship to a reference containing a list of mapping
+entries.</td>
+</tr>
+</tbody>
+</table>
+</div><p>The associated <code>MappingReference</code> registration records the
+reference's ID, title, and version, with optional location and
+descriptive information.</p>
+<p>For example, this partial metadata registers another fictional
+handbook:</p>
+<div class="guide-code"><div class="guide-code-bar"><span>YAML / example fragment</span><button type="button" class="copy-code" data-code="code-15" hidden="hidden" aria-label="Copy example 15">Copy</button></div><pre class="yaml" tabindex="0" aria-label="YAML example; scroll horizontally if needed"><code class="language-yaml" id="code-15"><span class="nt">metadata</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">mapping-references</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">school-guidance</span>
+<span class="w">      </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">School Technology Guidance</span>
+<span class="w">      </span><span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="s">"2.0.0"</span>
+<span class="w">      </span><span class="nt">url</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://example.com/school-guidance.yaml</span>
+</code></pre>
+</div><p>The address is illustrative. It does not point to a published example
+handbook.</p>
+<p>Mappings refer to these registered IDs. Do not put a URL into a field
+expecting a registration ID merely because both look like
+identifiers.</p>
+<p>The entry objects in a <code>MultiEntryMapping</code> follow that
+version's declared schema. Do not assume they use the same fields as
+<code>EntryMapping</code>. Consult the <a href="https://github.com/gemaraproj/gemara/blob/v1.6.0/mapping_inline.cue">mapping
+definitions</a> before constructing them.</p>
+<h3 id="catalog-extends-and-guideline-extends-the-same-word-at-two-levels">Catalog
+<code>extends</code> and guideline <code>extends</code>: the same word
+at two levels.</h3>
+<p>At the catalog level:</p>
+<div class="guide-code"><div class="guide-code-bar"><span>YAML / example fragment</span><button type="button" class="copy-code" data-code="code-16" hidden="hidden" aria-label="Copy example 16">Copy</button></div><pre class="yaml" tabindex="0" aria-label="YAML example; scroll horizontally if needed"><code class="language-yaml" id="code-16"><span class="nt">extends</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">reference-id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">school-guidance</span>
+<span class="w">    </span><span class="nt">remarks</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">This club handbook builds on the school's technology guidance.</span>
+</code></pre>
+</div><p>This is an array of artifact mappings. The relationship concerns the
+broader document.</p>
+<p>Inside a guideline:</p>
+<div class="guide-code"><div class="guide-code-bar"><span>YAML / example fragment</span><button type="button" class="copy-code" data-code="code-17" hidden="hidden" aria-label="Copy example 17">Copy</button></div><pre class="yaml" tabindex="0" aria-label="YAML example; scroll horizontally if needed"><code class="language-yaml" id="code-17"><span class="nt">extends</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">reference-id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">school-guidance</span>
+<span class="w">  </span><span class="nt">entry-id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SCHOOL.GD04</span>
+<span class="w">  </span><span class="nt">remarks</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Adds context for shared robotics-club devices.</span>
+</code></pre>
+</div><p>This is a single entry mapping. It identifies a particular guideline
+being added to.</p>
+<p>Think of “our workbook builds on the school textbook” versus “this
+exercise builds on chapter four.”</p>
+<p>Neither fragment independently defines the target document or proves
+the relationship was resolved. The complete artifact needs the
+appropriate reference context, and a consuming tool must implement any
+resolution behavior it promises.</p>
+<h3 id="catalog-imports-describe-structured-relationships-to-other-material">Catalog
+<code>imports</code>: describe structured relationships to other
+material.</h3>
+<p>The catalog-level <code>imports</code> field is an array of
+<code>MultiEntryMapping</code> objects.</p>
+<p>Think of a teacher preparing a reading pack that refers to selected
+material elsewhere, rather than rewriting every source.</p>
+<p>Do not read this field as a programming-language import. Its presence
+alone does not establish automatic network access, text copying,
+merging, or enforcement. Those behaviors belong to the tool and the
+relevant specifications.</p>
+<p>Use <code>extends</code> to express building upon another catalog.
+Use <code>imports</code> according to the intended mapping relationship
+and consumer's rules. They are not interchangeable simply because both
+involve another document.</p>
+<h3 id="see-also-point-to-neighboring-entries"><code>see-also</code>:
+point to neighboring entries.</h3>
+<div class="guide-code"><div class="guide-code-bar"><span>YAML / example fragment</span><button type="button" class="copy-code" data-code="code-18" hidden="hidden" aria-label="Copy example 18">Copy</button></div><pre class="yaml" tabindex="0" aria-label="YAML example; scroll horizontally if needed"><code class="language-yaml" id="code-18"><span class="nt">see-also</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CLUB.GD02</span>
+</code></pre>
+</div><p>This identifies related guidelines in the same Guidance Catalog.</p>
+<p>It is the “you may also find chapter two useful” note in a textbook.
+It does not mean that the first guideline inherits the second one's
+content or that one replaces the other.</p>
+<p>Our complete example below contains only <code>CLUB.GD01</code>, so
+we leave out this field rather than adding a reference to a nonexistent
+<code>CLUB.GD02</code>.</p>
+</section>
+<section id="lifecycle" class="guide-chapter" aria-labelledby="lifecycle-heading"><h2 id="lifecycle-heading">06 / Keep guidance current</h2><h3 id="state-describe-the-guideline-s-stage-of-life"><code>state</code>:
+describe the guideline's stage of life.</h3>
+<p>The pinned lifecycle definition permits <code>Draft</code>,
+<code>Active</code>, <code>Deprecated</code>, and <code>Retired</code>,
+with <code>Active</code> as its default.</p>
+<div class="guide-table" role="region" tabindex="0" aria-label="Reference table; scroll horizontally if needed"><table>
+<thead>
+<tr class="header">
+<th scope="col">State</th>
+<th scope="col">A useful everyday reading</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Draft</td>
+<td>The guidance is being developed.</td>
+</tr>
+<tr class="even">
+<td>Active</td>
+<td>It is current guidance.</td>
+</tr>
+<tr class="odd">
+<td>Deprecated</td>
+<td>It is being moved away from.</td>
+</tr>
+<tr class="even">
+<td>Retired</td>
+<td>It is no longer current guidance for use.</td>
+</tr>
+</tbody>
+</table>
+</div><p>These descriptions help explain the labels; a consuming workflow may
+define more precise operational consequences.</p>
+<p>There are three separate ideas here:</p>
+<ul>
+<li>Experimental describes the maturity of the Guidance Catalog
+schema.</li>
+<li><code>metadata.draft</code> describes whether the artifact is a
+pre-release edition.</li>
+<li>A guideline's <code>state</code> describes that particular entry's
+lifecycle.</li>
+</ul>
+<p>An experimental schema can describe a guideline labeled Active. The
+labels answer different questions.</p>
+<p>The pinned schema also disallows top-level guideline
+<code>recommendations</code> when that guideline is Retired. Do not
+invent extra retirement behavior beyond the rules your chosen version
+defines.</p>
+<h3 id="replaced-by-leave-a-forwarding-address"><code>replaced-by</code>:
+leave a forwarding address.</h3>
+<div class="guide-code"><div class="guide-code-bar"><span>YAML / example fragment</span><button type="button" class="copy-code" data-code="code-19" hidden="hidden" aria-label="Copy example 19">Copy</button></div><pre class="yaml" tabindex="0" aria-label="YAML example; scroll horizontally if needed"><code class="language-yaml" id="code-19"><span class="nt">replaced-by</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">reference-id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">next-club-guidance</span>
+<span class="w">  </span><span class="nt">entry-id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CLUB.GD07</span>
+</code></pre>
+</div><p>This partial guideline points to a successor entry.</p>
+<p>Imagine a library notice saying, “The updated edition is on shelf
+seven.” The old reference still provides history while directing readers
+to current material.</p>
+<p>The replacement needs a valid reference context. Adding
+<code>replaced-by</code> does not, by itself, change the
+<code>state</code> field or rewrite every older document that referenced
+the original ID.</p>
+</section>
+<section id="exemptions" class="guide-chapter" aria-labelledby="exemptions-heading"><h2 id="exemptions-heading">07 / Explain the exceptions</h2><h3 id="exemptions-explain-where-the-whole-handbook-does-not-fit"><code>exemptions</code>:
+explain where the whole handbook does not fit.</h3>
+<div class="guide-code"><div class="guide-code-bar"><span>YAML / example fragment</span><button type="button" class="copy-code" data-code="code-20" hidden="hidden" aria-label="Copy example 20">Copy</button></div><pre class="yaml" tabindex="0" aria-label="YAML example; scroll horizontally if needed"><code class="language-yaml" id="code-20"><span class="nt">exemptions</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Temporary demonstration devices containing only disposable files.</span>
+<span class="w">    </span><span class="nt">reason</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">They hold no unique club work and are rebuilt after each demonstration.</span>
+</code></pre>
+</div><p>An Exemption requires <code>description</code> and
+<code>reason</code>.</p>
+<p>The description identifies the scenario. The reason explains why that
+scenario is outside the catalog's scope.</p>
+<p>This field concerns the full catalog. It is broader than labeling one
+guideline for a particular context.</p>
+<p>For example, a handbook written exclusively for shared club equipment
+might exempt a disposable demonstration setup. If that exemption would
+also bypass important unrelated guidance, the catalog's scope or
+structure needs reconsideration.</p>
+<p>An exemption is a documented scope decision, not an automatic claim
+that the exempt situation is safe.</p>
+<h3 id="exemption-redirect-provide-another-route">Exemption
+<code>redirect</code>: provide another route.</h3>
+<p>Sometimes “this handbook does not apply” should be followed by “use
+that handbook instead.”</p>
+<p>The optional <code>redirect</code> field uses a
+<code>MultiEntryMapping</code> to point toward alternative guidelines or
+controls.</p>
+<p>Think of a sign at a closed entrance directing visitors to an
+accessible entrance. The sign does not remove the need to enter safely;
+it explains the appropriate alternative.</p>
+<p>Without a redirect, the exemption records only the excluded scenario
+and its reason. With one, the alternative still needs valid references
+and a clear explanation.</p>
+</section>
+<section id="complete-example" class="guide-chapter" aria-labelledby="complete-example-heading"><h2 id="complete-example-heading">08 / Build the complete example</h2><h3 id="put-the-core-pieces-together">Put the core pieces together.</h3>
+<p>Save this complete teaching example as
+<code>robotics-guidance.yaml</code>. It intentionally omits optional
+cross-document mappings so it does not depend on fictional external
+catalogs.</p>
+<div class="guide-code"><div class="guide-code-bar"><span>YAML / complete example</span><button type="button" class="copy-code" data-code="code-21" hidden="hidden" aria-label="Copy example 21">Copy</button></div><pre class="yaml" tabindex="0" aria-label="YAML example; scroll horizontally if needed"><code class="language-yaml" id="code-21"><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Protecting Our Robotics Club's Work</span>
+<span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Best Practice</span>
+
+<span class="nt">metadata</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CLUB.ROBOTICS.GUIDANCE</span>
+<span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">GuidanceCatalog</span>
+<span class="w">  </span><span class="nt">gemara-version</span><span class="p">:</span><span class="w"> </span><span class="s">"1.6.0"</span>
+<span class="w">  </span><span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="s">"0.1.0"</span>
+<span class="w">  </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Guidance for protecting a school robotics club's shared work.</span>
+<span class="w">  </span><span class="nt">author</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">robotics-club</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Robotics Club</span>
+<span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Human</span>
+<span class="w">  </span><span class="nt">applicability-groups</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">shared-devices</span>
+<span class="w">      </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Shared devices</span>
+<span class="w">      </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Devices used by more than one club member.</span>
+
+<span class="nt">front-matter</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">  </span><span class="no">This handbook explains the outcomes we want for the club's shared work.</span>
+<span class="w">  </span><span class="no">Members can choose suitable methods within the school's requirements.</span>
+
+<span class="nt">groups</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CLUB.RECOVERY</span>
+<span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Keeping work recoverable</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Guidance about preserving and recovering important club work.</span>
+
+<span class="nt">guidelines</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CLUB.GD01</span>
+<span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Keep important designs recoverable</span>
+<span class="w">    </span><span class="nt">group</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CLUB.RECOVERY</span>
+<span class="w">    </span><span class="nt">objective</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Club members can recover important designs after losing a laptop.</span>
+<span class="w">    </span><span class="nt">state</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Active</span>
+<span class="w">    </span><span class="nt">applicability</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">shared-devices</span>
+<span class="w">    </span><span class="nt">rationale</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">goals</span><span class="p">:</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Restore important designs after a device is lost.</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Avoid repeating work that has already been completed.</span>
+<span class="w">      </span><span class="nt">importance</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A lost laptop should not erase weeks of shared effort.</span>
+<span class="w">    </span><span class="nt">statements</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CLUB.GD01.S01</span>
+<span class="w">        </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Keep a usable copy</span>
+<span class="w">        </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Maintain a recoverable copy of important design files.</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CLUB.GD01.S02</span>
+<span class="w">        </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Know how to recover it</span>
+<span class="w">        </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Make the recovery procedure understandable to another club member.</span>
+<span class="w">        </span><span class="nt">recommendations</span><span class="p">:</span>
+<span class="w">          </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Write the recovery steps in the club handbook.</span>
+<span class="w">    </span><span class="nt">recommendations</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Keep another copy in school-approved storage.</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Practise restoring a design before an important competition.</span>
+</code></pre>
+</div><p>Read the structure from outside to inside:</p>
+<ol type="1">
+<li>The catalog describes the handbook.</li>
+<li>Metadata identifies its author, edition, artifact kind, and context
+labels.</li>
+<li>Groups organize its subjects.</li>
+<li>A guideline names an outcome within one subject.</li>
+<li>Rationale explains why that outcome matters.</li>
+<li>Statements divide the guidance into addressable pieces that apply
+together.</li>
+<li>Recommendations suggest ways to help achieve it.</li>
+</ol>
+<p>The example describes intended behavior. It does not prove that any
+file has been backed up.</p>
+</section>
+<section id="validation" class="guide-chapter" aria-labelledby="validation-heading"><h2 id="validation-heading">09 / Check structure and meaning</h2><h3 id="check-structure-then-check-meaning">Check structure, then check
+meaning.</h3>
+<p>With CUE installed, validate the file against the pinned schema:</p>
+<div class="guide-code"><div class="guide-code-bar"><span>Terminal / validation command</span><button type="button" class="copy-code" data-code="code-22" hidden="hidden" aria-label="Copy example 22">Copy</button></div><pre class="sh" tabindex="0" aria-label="Shell example; scroll horizontally if needed"><code class="language-sh" id="code-22">cue<span class="w"> </span>vet<span class="w"> </span>-c<span class="w"> </span>-d<span class="w"> </span><span class="s1">'#GuidanceCatalog'</span><span class="w"> </span>github.com/gemaraproj/gemara@v1.6.0<span class="w"> </span>robotics-guidance.yaml
+</code></pre>
+</div><p>CUE is the tool that checks the structured document against Gemara's
+schema. The selector <code>#GuidanceCatalog</code> chooses the
+definition. The version pin chooses the schema edition. The final
+argument names our data file.</p>
+<p>The following are useful experiments and their expected outcomes:</p>
+<div class="guide-table" role="region" tabindex="0" aria-label="Reference table; scroll horizontally if needed"><table>
+<thead>
+<tr class="header">
+<th scope="col">Change</th>
+<th scope="col">Expected result</th>
+<th scope="col">What it teaches</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Keep the example unchanged.</td>
+<td>Pass.</td>
+<td>The intended structure matches the selected schema.</td>
+</tr>
+<tr class="even">
+<td>Change the outer <code>type</code> to <code>Checklist</code>.</td>
+<td>Fail.</td>
+<td>A field described as a string can still restrict allowed
+values.</td>
+</tr>
+<tr class="odd">
+<td>Change <code>group</code> to an undeclared group ID.</td>
+<td>Fail.</td>
+<td>References must agree with declarations.</td>
+</tr>
+<tr class="even">
+<td>Remove <code>importance</code> while keeping
+<code>rationale</code>.</td>
+<td>Fail.</td>
+<td>Optional objects can contain required fields.</td>
+</tr>
+<tr class="odd">
+<td>Set <code>state: Retired</code> while keeping guideline
+recommendations.</td>
+<td>Fail.</td>
+<td>Some requirements depend on another field's value.</td>
+</tr>
+</tbody>
+</table>
+</div><p>These are expected schema outcomes, not a substitute for running the
+command with your installed toolchain. The YAML syntax was checked
+during preparation of this example; CUE execution was not available in
+that environment.</p>
+<p>Even a successful schema check answers a limited question: does this
+document satisfy these structural constraints?</p>
+<p>It cannot establish that the prose is wise, the exemption is
+justified, or a club can actually recover its designs. People still need
+to review the guidance. Later assessments need evidence from the real
+system.</p>
+<h3 id="a-useful-first-catalog-is-small-enough-to-explain">A useful
+first catalog is small enough to explain.</h3>
+<p>Start with one outcome you can explain to another person. Give it a
+clear title and ID. Put it in a declared group. Explain why it matters.
+Add statements only when they make the guidance easier to understand and
+reference.</p>
+<p>Add mappings, lifecycle changes, and exemptions when there is a real
+relationship or scope decision to represent.</p>
+<p>If a new club member can read the catalog and explain what the club
+is trying to protect, why it matters, and where the guidance applies,
+the document is already doing useful work. If a tool can identify and
+connect those same pieces without guessing, its structure is doing
+useful work too.</p>
+<p>Official references: <a href="https://gemara.openssf.org/schema/guidancecatalog.html">Guidance
+Catalog</a>, <a href="https://gemara.openssf.org/schema/metadata.html">Metadata</a>, <a href="https://gemara.openssf.org/schema/base.html">Groups and
+lifecycle</a>, <a href="https://gemara.openssf.org/schema/mapping-inline.html">Mapping
+primitives</a>, and the <a href="https://github.com/gemaraproj/gemara/blob/v1.6.0/guidancecatalog.cue">pinned
+v1.6.0 schema source</a>.</p>
+</section>
+        <div class="guide-end"><p class="guide-kicker">KEEP EXPLORING</p><h2>Turn understanding into a small experiment.</h2><p>Download the example, change one field, and compare the result with the explanation.</p><a href="examples/robotics-guidance.yaml" class="btn btn-primary" download>Get robotics-guidance.yaml</a><a href="writings.html" class="guide-back">More writing →</a></div>
+      </article>
+    </div>
+  </div>
+</main>
+<div id="copy-status" class="guide-sr-only" role="status" aria-live="polite"></div>
+<footer class="site-footer">
+  <div class="section-inner footer-inner">
+    <span>© <span id="year"></span> Harsh Popat. All rights reserved.</span>
+    <a href="#top">Back to top ↑</a>
+  </div>
+</footer>
+<script src="script.js"></script>
+<script src="gemara-guidance.js"></script>
+</body>
+</html>

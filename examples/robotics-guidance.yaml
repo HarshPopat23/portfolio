@@ -1,0 +1,52 @@
+title: Protecting Our Robotics Club's Work
+type: Best Practice
+
+metadata:
+  id: CLUB.ROBOTICS.GUIDANCE
+  type: GuidanceCatalog
+  gemara-version: "1.6.0"
+  version: "0.1.0"
+  description: Guidance for protecting a school robotics club's shared work.
+  author:
+    id: robotics-club
+    name: Robotics Club
+    type: Human
+  applicability-groups:
+    - id: shared-devices
+      title: Shared devices
+      description: Devices used by more than one club member.
+
+front-matter: |
+  This handbook explains the outcomes we want for the club's shared work.
+  Members can choose suitable methods within the school's requirements.
+
+groups:
+  - id: CLUB.RECOVERY
+    title: Keeping work recoverable
+    description: Guidance about preserving and recovering important club work.
+
+guidelines:
+  - id: CLUB.GD01
+    title: Keep important designs recoverable
+    group: CLUB.RECOVERY
+    objective: Club members can recover important designs after losing a laptop.
+    state: Active
+    applicability:
+      - shared-devices
+    rationale:
+      goals:
+        - Restore important designs after a device is lost.
+        - Avoid repeating work that has already been completed.
+      importance: A lost laptop should not erase weeks of shared effort.
+    statements:
+      - id: CLUB.GD01.S01
+        title: Keep a usable copy
+        text: Maintain a recoverable copy of important design files.
+      - id: CLUB.GD01.S02
+        title: Know how to recover it
+        text: Make the recovery procedure understandable to another club member.
+        recommendations:
+          - Write the recovery steps in the club handbook.
+    recommendations:
+      - Keep another copy in school-approved storage.
+      - Practise restoring a design before an important competition.
