@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Writings | Harsh Popat</title>
+  <meta name="description" content="Books and technical writing by Harsh Popat, including Two Maps, One City and lessons from contributing to Sourcemeta Core.">
+  <link rel="canonical" href="https://harshpopat.vercel.app/writings.html">
+  <meta property="og:title" content="Writings | Harsh Popat">
+  <meta property="og:description" content="Books and technical writing by Harsh Popat, including Two Maps, One City and lessons from contributing to Sourcemeta Core.">
+  <meta property="og:url" content="https://harshpopat.vercel.app/writings.html">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header" id="top">
+  <div class="header-inner">
+    <a href="index.html" class="logo">Harsh Popat<span class="logo-dot">.</span></a>
+    <nav class="nav" id="nav" aria-label="Main navigation">
+      <a href="about.html">About</a>
+      <a href="open-source.html">Open Source</a>
+      <a href="projects.html">Projects</a>
+      <a href="skills.html">Skills</a>
+      <a href="achievements.html">Achievements</a>
+      <a href="writings.html" aria-current="page">Writings</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <a href="Harsh_Popat_Resume.pdf" class="btn btn-ghost" download>Resume</a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="section">
+    <div class="section-inner">
+      <p class="eyebrow">writings():</p>
+      <h1>Writings</h1>
+      <div class="projects-grid">
+        <a class="project-card writing-card" href="https://heyzine.com/flip-book/d216cf383a.html">
+          <img src="images/two-maps-one-city-cover.jpg" width="990" height="1400"
+               alt="Illustrated cover showing Harsh at a railway station with two transit maps">
+          <h2>Two Maps, One City</h2>
+          <p>A graphic novel about a midnight train transfer that exposes a subtle rule change. The story connects the two transit maps to JSON Schema and shows how one counterexample can reveal a difference in what two rules accept.</p>
+          <span class="project-link">Read the flipbook →</span>
+        </a>
+        <a class="project-card writing-card" href="sourcemeta-core-contributions.html">
+          <img src="images/sourcemeta-core-illustration.webp" width="768" height="1152"
+               alt="Pencil drawing of a terminal connected to braces and a branching diagram on cream paper">
+          <h2>From Terminal Colors to Protocol Contracts</h2>
+          <p>Lessons from 24 merged Sourcemeta Core pull requests, from terminal styling to JSON performance, cryptography, and the Model Context Protocol.</p>
+          <span class="project-link">Read the article →</span>
+        </a>
+        <a class="project-card writing-card" href="relent-ai.html">
+          <img src="images/relent-ai-illustration.webp" width="768" height="1152"
+               alt="Hand-drawn filmstrip and scissors connected to three captioned vertical clips on cream paper">
+          <h2>Building Relent AI, from long videos to captioned Shorts</h2>
+          <p>How I built Relent AI to turn long YouTube videos into captioned Shorts, and what a real Windows run taught me about transcription, clip selection, and caption quality.</p>
+          <span class="project-link">Read the article →</span>
+        </a>
+        <a class="project-card writing-card" href="bitcoin-lectures.html">
+          <img src="images/bitcoin-lectures.webp" width="768" height="1152" alt="Cream-paper illustration of Bitcoin coins, a Merkle tree, keys, blocks, dice, wallets, and a student notebook">
+          <h2>One Week, Four MIT Lectures, and a Better Understanding of Bitcoin</h2>
+          <p>What I learned from four MIT Bitcoin lectures in one week, from digital cash and mining to signatures, UTXOs, and the questions I still want to explore.</p>
+          <span class="project-link">Read the article →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="section-inner footer-inner">
+    <span>© <span id="year"></span> Harsh Popat. All rights reserved.</span>
+    <a href="#top">Back to top ↑</a>
+  </div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
