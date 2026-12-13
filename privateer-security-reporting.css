@@ -1,0 +1,11 @@
+/* Article-specific additions to the existing cream guide layout. */
+.privateer-page { --accent: #24594b; }
+.privateer-page .guide-overview { border-color: #c8d5ca; }
+.privateer-page .guide-content > p:first-child { font-size: 1.22rem; color: #24594b; }
+.privateer-page .guide-table { max-width: 100%; overflow-x: auto; }
+.privateer-page .guide-code { max-width: 100%; overflow-x: auto; }
+.privateer-page .guide-code pre { white-space: pre; }
+.privateer-page .guide-code code { overflow-wrap: normal; }
+.privateer-page .guide-content h2 { text-wrap: balance; }
+.privateer-page .guide-contents a:hover { background: #e7eee7; }
+@media print { .privateer-page .guide-table, .privateer-page .guide-code { overflow: visible; } .privateer-page .guide-code pre { white-space: pre-wrap; } }
