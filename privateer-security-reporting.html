@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How Privateer Checks Security Reporting | Harsh Popat</title>
+  <meta name="description" content="Follow one Privateer check from GitHub observations to Passed, Failed, or NeedsReview, with beginner-friendly examples and pinned source links.">
+  <link rel="canonical" href="https://harshpopat.vercel.app/privateer-security-reporting.html">
+  <meta property="og:title" content="How Privateer Checks Security Reporting | Harsh Popat">
+  <meta property="og:description" content="Follow one Privateer check from GitHub observations to Passed, Failed, or NeedsReview, with beginner-friendly examples and pinned source links.">
+  <meta property="og:url" content="https://harshpopat.vercel.app/privateer-security-reporting.html">
+  <meta property="og:type" content="article">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="gemara-guidance.css">
+<link rel="stylesheet" href="privateer-security-reporting.css">
+</head>
+<body class="gemara-page privateer-page"><a class="guide-skip" href="#article">Skip to article</a><header class="site-header" id="top">
+  <div class="header-inner">
+    <a href="index.html" class="logo">Harsh Popat<span class="logo-dot">.</span></a>
+    <nav class="nav" id="nav" aria-label="Main navigation">
+      <a href="about.html">About</a>
+      <a href="open-source.html">Open Source</a>
+      <a href="projects.html">Projects</a>
+      <a href="skills.html">Skills</a>
+      <a href="achievements.html">Achievements</a>
+      <a href="writings.html" aria-current="location">Writings</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <a href="Harsh_Popat_Resume.pdf" class="btn btn-ghost" download>Resume</a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header><main id="article" tabindex="-1"><div class="guide-wrap"><a class="guide-back" href="writings.html">← Back to Writings</a><header class="guide-hero"><div><p class="guide-kicker">FIELD NOTES / PRIVATEER</p><h1>A security problem.<br><em>A safe way to report it.</em></h1><p class="guide-deck">How Privateer checks whether people can report a vulnerability—and why “unknown” deserves its own answer.</p><p class="guide-meta">By Harsh Popat / <time datetime="2026-12-13">13 December 2026</time> / Source walkthrough</p><a class="btn btn-primary" href="#first-what-is-a-vulnerability">Start reading ↓</a></div><figure class="guide-overview"><span class="guide-label">ONE CHECK. THREE POSSIBLE ANSWERS.</span><ol><li><span>01</span><div><strong>Passed</strong><p>A positive reporting signal was found.</p></div></li><li><span>02</span><div><strong>Failed</strong><p>No positive signal; private reporting observed disabled.</p></div></li><li><span>03</span><div><strong>NeedsReview</strong><p>No positive signal; the setting could not be determined.</p></div></li></ol><figcaption>Missing evidence and observed absence tell different stories.</figcaption></figure></header><div class="guide-layout"><aside class="guide-sidebar"><details class="guide-contents" open><summary>In this guide</summary><nav aria-label="Article chapters"><ol><li><a href="#first-what-is-a-vulnerability">01 / First, what is a vulnerability?</a></li><li><a href="#what-does-privateer-do">02 / What does Privateer do?</a></li><li><a href="#the-check-lives-in-the-documentation-code">03 / The check lives in the documentation code</a></li><li><a href="#before-deciding-the-scanner-gathers-information">04 / Before deciding, the scanner gathers information</a></li><li><a href="#why-known-needs-its-own-field">05 / Why “known” needs its own field</a></li><li><a href="#how-the-assessment-makes-its-decision">06 / How the assessment makes its decision</a></li><li><a href="#three-examples-that-show-the-difference">07 / Three examples that show the difference</a></li><li><a href="#read-the-result-explanation-and-confidence-together">08 / Read the result, explanation, and confidence together</a></li><li><a href="#how-to-reproduce-the-existing-step-tests">09 / How to reproduce the existing step tests</a></li><li><a href="#what-this-check-establishesand-what-it-leaves-open">10 / What this check establishes—and what it leaves open</a></li></ol></nav></details></aside><article class="guide-content" aria-label="How Privateer Checks Whether People Can Report a Security Problem">
+<p>Imagine you find that your school’s back gate does not lock.</p>
+<p>You want to tell someone who can fix it. But there is no sign, no
+office number, and no clear person to contact.</p>
+<p>The broken lock is one problem. Having no safe way to report it is
+another.</p>
+<p>Software projects face the same situation. Someone might discover a
+security weakness, but they need a clear way to tell the maintainers
+without announcing the weakness to everyone.</p>
+<p>In this article, we will follow one existing Privateer documentation
+check: <strong>does a repository provide a channel for reporting
+vulnerabilities?</strong></p>
+<p>We will trace the information from GitHub into the scanner, examine
+the decision in Go, and explain why missing information sometimes means
+“needs review” rather than “failed.”</p>
+<blockquote>
+<p><strong>Scope and verification:</strong> This walkthrough is based on
+scanner source at commit <a
+href="https://github.com/ossf/pvtr-github-repo-scanner/tree/4120759c4e93a93ede75d6fa92af57a3fd0317e2"><code>4120759</code></a>.
+The examples below explain its implementation and existing test
+fixtures. They are not results from a newly executed live
+assessment.</p>
+</blockquote>
+<section id="first-what-is-a-vulnerability" class="guide-chapter">
+<h2>First, what is a vulnerability?</h2>
+<p>A <strong>vulnerability</strong> is a weakness that could let someone
+do something they should not be able to do.</p>
+<p>For example, a website might accidentally allow one person to
+download another person’s private documents.</p>
+<p>A researcher who discovers this needs to contact the project safely.
+Publishing every detail in a public issue could tell an attacker how to
+exploit it before a fix is available.</p>
+<p>A project can provide reporting instructions in a file called
+<code>SECURITY.md</code>, enable GitHub’s private vulnerability
+reporting, or declare its reporting arrangements through structured
+project information.</p>
+<p>Think of these as different ways of putting a clearly marked
+emergency contact beside the school gate.</p>
+<p>GitHub explains the two common mechanisms here:</p>
+<ul>
+<li><a
+href="https://docs.github.com/en/code-security/getting-started/adding-a-security-policy-to-your-repository">Adding
+a security policy</a></li>
+<li><a
+href="https://docs.github.com/en/code-security/security-advisories/working-with-repository-security-advisories/configuring-private-vulnerability-reporting-for-a-repository">Configuring
+private vulnerability reporting</a></li>
+</ul>
+</section>
+<section id="what-does-privateer-do" class="guide-chapter">
+<h2>What does Privateer do?</h2>
+<p><a href="https://privateerproj.com/">Privateer</a> runs assessments
+through plugins.</p>
+<p>A <strong>plugin</strong> is a separate program that knows how to
+examine a particular kind of target. In our example:</p>
+<div class="guide-table" role="region" tabindex="0" aria-label="Reference table; scroll horizontally if needed"><table>
+<thead>
+<tr class="header">
+<th>Part</th>
+<th>Its job</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>pvtr</code></td>
+<td>Starts the assessment and coordinates the plugin.</td>
+</tr>
+<tr class="even">
+<td>GitHub repository scanner</td>
+<td>Collects repository information and evaluates checks.</td>
+</tr>
+<tr class="odd">
+<td>Assessment step</td>
+<td>Makes one particular decision using the collected information.</td>
+</tr>
+<tr class="even">
+<td>Gemara</td>
+<td>Supplies the types used to represent assessment results and
+evidence.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Imagine a school inspection.</p>
+<p>The inspection office arranges the visit. An inspector gathers
+information. A checklist asks individual questions. A report records the
+answers.</p>
+<p>Privateer follows a similar division of work.</p>
+<p>For this article, we are interested in one question on the checklist:
+<strong>what evidence indicates that this repository accepts
+vulnerability reports?</strong></p>
+</section>
+<section id="the-check-lives-in-the-documentation-code" class="guide-chapter">
+<h2>The check lives in the documentation code</h2>
+<p>The relevant function is called <code>AcceptsVulnReports</code>.</p>
+<p>You can read it in <a
+href="https://github.com/ossf/pvtr-github-repo-scanner/blob/4120759c4e93a93ede75d6fa92af57a3fd0317e2/evaluation_plans/osps/docs/steps.go"><code>evaluation_plans/osps/docs/steps.go</code></a>.</p>
+<p>Its name has two parts:</p>
+<ul>
+<li><strong>Accepts:</strong> the project provides a way to receive
+something.</li>
+<li><strong>VulnReports:</strong> reports describing security
+vulnerabilities.</li>
+</ul>
+<p>Although it sits in the documentation group, this function examines
+more than a Markdown document. It also considers structured project
+information and a GitHub reporting setting.</p>
+<p>That distinction matters: a project can provide a reporting channel
+without using exactly one file.</p>
+</section>
+<section id="before-deciding-the-scanner-gathers-information" class="guide-chapter">
+<h2>Before deciding, the scanner gathers information</h2>
+<p>An assessment needs information before it can answer a question.</p>
+<p>The scanner’s <a
+href="https://github.com/ossf/pvtr-github-repo-scanner/blob/4120759c4e93a93ede75d6fa92af57a3fd0317e2/data/payload.go"><code>Loader</code></a>
+creates GitHub clients and collects repository data.</p>
+<p>A <strong>client</strong> is code that talks to another service.
+Here, the service is GitHub.</p>
+<p>An <strong>API</strong> is a structured way for programs to ask that
+service questions. Instead of opening a page and looking for a setting,
+the scanner sends a request and receives data.</p>
+<p>The loader assembles the information into a <code>Payload</code>.</p>
+<p>Think of the payload as the inspector’s folder. It holds the
+observations the assessment steps will read.</p>
+<p>For this check, the important observations are:</p>
+<div class="guide-table" role="region" tabindex="0" aria-label="Reference table; scroll horizontally if needed"><table>
+<thead>
+<tr class="header">
+<th>Payload field</th>
+<th>What it tells the check</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Insights.Project.VulnerabilityReporting.ReportsAccepted</code></td>
+<td>Whether Security Insights declares that the project accepts
+reports.</td>
+</tr>
+<tr class="even">
+<td><code>PrivateVulnReporting.Enabled</code></td>
+<td>Whether GitHub private vulnerability reporting is enabled.</td>
+</tr>
+<tr class="odd">
+<td><code>PrivateVulnReporting.Known</code></td>
+<td>Whether the scanner could determine that setting.</td>
+</tr>
+<tr class="even">
+<td><code>SecurityPolicy.Present</code></td>
+<td>Whether GitHub reported a security policy.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Security Insights</strong> is structured information about a
+project’s security practices. It helps tools read information that would
+otherwise be scattered across prose and settings.</p>
+<p>The assessment step reads these collected values. The function itself
+does not send a GitHub request.</p>
+</section>
+<section id="why-known-needs-its-own-field" class="guide-chapter">
+<h2>Why “known” needs its own field</h2>
+<p>Suppose you ask someone:</p>
+<blockquote>
+<p>“Is the back gate locked?”</p>
+</blockquote>
+<p>They might answer:</p>
+<ol type="1">
+<li>“Yes, I checked.”</li>
+<li>“No, I checked.”</li>
+<li>“I could not get near the gate.”</li>
+</ol>
+<p>The third answer cannot safely become the second.</p>
+<p>A simple Boolean—<code>true</code> or <code>false</code>—cannot
+express all three situations on its own.</p>
+<p>That is why the scanner has both:</p>
+<div class="guide-code"><pre><code>Enabled bool
+Known   bool</code></pre></div>
+<p>Conceptually:</p>
+<div class="guide-table" role="region" tabindex="0" aria-label="Reference table; scroll horizontally if needed"><table>
+<thead>
+<tr class="header">
+<th>Known</th>
+<th>Enabled</th>
+<th>Interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>true</code></td>
+<td><code>true</code></td>
+<td>The setting was observed as enabled.</td>
+</tr>
+<tr class="even">
+<td><code>true</code></td>
+<td><code>false</code></td>
+<td>The setting was observed as disabled.</td>
+</tr>
+<tr class="odd">
+<td><code>false</code></td>
+<td>No reliable conclusion</td>
+<td>The setting could not be determined.</td>
+</tr>
+</tbody>
+</table></div>
+<p>This is a small detail with a large consequence. It helps the check
+distinguish <strong>evidence of absence</strong> from <strong>absence of
+evidence</strong>.</p>
+</section>
+<section id="how-the-assessment-makes-its-decision" class="guide-chapter">
+<h2>How the assessment makes its decision</h2>
+<p>The function checks its signals in order.</p>
+<p>The following is simplified pseudocode, not runnable Go:</p>
+<div class="guide-code"><pre><code>If Security Insights says reports are accepted:
+    Passed, High confidence
+
+Otherwise, if GitHub private reporting is enabled:
+    Passed, Medium confidence
+
+Otherwise, if a security policy is present:
+    Passed, Medium confidence
+
+Otherwise, if private reporting status is unknown:
+    NeedsReview, Low confidence
+
+Otherwise:
+    Failed, Medium confidence</code></pre></div>
+<p>Let us unpack each branch.</p>
+<section id="1-an-explicit-declaration-can-pass" class="level3">
+<h3>1. An explicit declaration can pass</h3>
+<p>The first branch checks:</p>
+<div class="guide-code"><pre><code>payload.Insights.Project.VulnerabilityReporting.ReportsAccepted</code></pre></div>
+<p>When it is true, the step returns:</p>
+<div class="guide-code"><pre><code>gemara.Passed</code></pre></div>
+<p>Its message says:</p>
+<blockquote>
+<p>Repository accepts vulnerability reports according to Security
+Insights data</p>
+</blockquote>
+<p>The confidence is <code>High</code>.</p>
+<p>This is like finding an explicit entry in the school’s official
+safety information saying that security reports are accepted.</p>
+<p>However, this branch does not prove that someone will answer a report
+quickly. It recognizes the declared reporting arrangement.</p>
+</section>
+<section id="2-github-private-reporting-can-pass" class="level3">
+<h3>2. GitHub private reporting can pass</h3>
+<p>If the first condition does not pass, the function checks:</p>
+<div class="guide-code"><pre><code>payload.PrivateVulnReporting.Enabled</code></pre></div>
+<p>When enabled, this provides another positive signal.</p>
+<p>The function returns <code>Passed</code> with <code>Medium</code>
+confidence.</p>
+<p>This is like finding a working private reporting form even when the
+school’s printed information does not describe it.</p>
+</section>
+<section id="3-a-security-policy-can-pass" class="level3">
+<h3>3. A security policy can pass</h3>
+<p>Next, the function checks:</p>
+<div class="guide-code"><pre><code>payload.SecurityPolicy.Present</code></pre></div>
+<p>If a policy is present, it returns <code>Passed</code> with
+<code>Medium</code> confidence.</p>
+<p>A typical <code>SECURITY.md</code> might contain instructions such
+as:</p>
+<div class="guide-code"><pre><code># Security policy
+
+Please report suspected vulnerabilities through this
+repository&#39;s private vulnerability reporting feature.
+
+Avoid publishing exploit details in public issues.</code></pre></div>
+<p>That example is ordinary Markdown documentation. It is not a scanner
+configuration file.</p>
+<p>There is also an important limit: <strong>this function checks the
+presence signal; it does not inspect the policy’s wording
+here.</strong></p>
+<p>Finding a sign is useful. Confirming that the sign gives complete,
+correct instructions requires closer inspection.</p>
+</section>
+<section id="4-unavailable-information-needs-review" class="level3">
+<h3>4. Unavailable information needs review</h3>
+<p>If none of the positive signals exists, the function asks whether
+private reporting status was known.</p>
+<p>When <code>Known</code> is false, it returns:</p>
+<div class="guide-code"><pre><code>gemara.NeedsReview</code></pre></div>
+<p>The confidence is <code>Low</code>.</p>
+<p>The message explains that no reporting channel was found through the
+other signals and that GitHub’s private reporting status could not be
+determined.</p>
+<p>This means a person needs to investigate. It does not establish that
+the repository has no reporting channel.</p>
+</section>
+<section id="5-observed-absence-fails" class="level3">
+<h3>5. Observed absence fails</h3>
+<p>The final branch applies when:</p>
+<ul>
+<li>Security Insights does not positively declare report
+acceptance;</li>
+<li>no security policy was found;</li>
+<li>private reporting is known to be disabled.</li>
+</ul>
+<p>The function returns <code>Failed</code> with <code>Medium</code>
+confidence.</p>
+<p>Within the signals this function examines, there is now enough
+information to report an unmet check.</p>
+</section>
+</section>
+<section id="three-examples-that-show-the-difference" class="guide-chapter">
+<h2>Three examples that show the difference</h2>
+<p>The repository already contains cases for these behaviors in <a
+href="https://github.com/ossf/pvtr-github-repo-scanner/blob/4120759c4e93a93ede75d6fa92af57a3fd0317e2/evaluation_plans/osps/docs/steps_test.go"><code>TestAcceptsVulnReports</code></a>.</p>
+<p>These are controlled test fixtures: the test supplies observations
+directly rather than contacting a live repository.</p>
+<div class="guide-table" role="region" tabindex="0" aria-label="Reference table; scroll horizontally if needed"><table>
+<thead>
+<tr class="header">
+<th>Scenario</th>
+<th>Supplied observations</th>
+<th>Expected step result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Reporting channel found</td>
+<td>No positive Security Insights declaration, but a security policy is
+present.</td>
+<td><code>Passed</code>, <code>Medium</code> confidence</td>
+</tr>
+<tr class="even">
+<td>Reporting channel not found</td>
+<td>No positive declaration, no policy, private reporting known and
+disabled.</td>
+<td><code>Failed</code>, <code>Medium</code> confidence</td>
+</tr>
+<tr class="odd">
+<td>Evidence unavailable</td>
+<td>No positive declaration, no policy, private reporting status
+unknown.</td>
+<td><code>NeedsReview</code>, <code>Low</code> confidence</td>
+</tr>
+</tbody>
+</table></div>
+<p>Notice that the last two rows differ in one crucial observation:
+<strong>whether the private reporting setting was actually
+known</strong>.</p>
+<p>This prevents uncertainty from automatically becoming an accusation
+that the project failed the requirement.</p>
+<p>It also works the other way: unknown private reporting status does
+not prevent a pass if another earlier branch supplies positive
+evidence.</p>
+</section>
+<section id="read-the-result-explanation-and-confidence-together" class="guide-chapter">
+<h2>Read the result, explanation, and confidence together</h2>
+<p>An assessment step returns three values:</p>
+<div class="guide-code"><pre><code>(result, message, confidence)</code></pre></div>
+<p>They answer different questions:</p>
+<div class="guide-table" role="region" tabindex="0" aria-label="Reference table; scroll horizontally if needed"><table>
+<thead>
+<tr class="header">
+<th>Value</th>
+<th>Question it answers</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Result</td>
+<td>What conclusion did this step reach?</td>
+</tr>
+<tr class="even">
+<td>Message</td>
+<td>Which observation led to that conclusion?</td>
+</tr>
+<tr class="odd">
+<td>Confidence</td>
+<td>What confidence level does this implementation assign?</td>
+</tr>
+</tbody>
+</table></div>
+<p>Here is an <strong>illustrative annotation of the step
+output</strong>, not a captured report or a complete Gemara
+document:</p>
+<div class="guide-code"><pre><code>Step:       AcceptsVulnReports
+Result:     NeedsReview
+Confidence: Low
+Explanation:
+  No reporting channel was found through the available signals,
+  and private vulnerability reporting status was undetermined.</code></pre></div>
+<p>Read it as follows:</p>
+<ul>
+<li><code>NeedsReview</code> asks for further investigation.</li>
+<li><code>Low</code> describes the confidence assigned to this
+conclusion.</li>
+<li>The explanation identifies the missing observation.</li>
+</ul>
+<p>A full assessment report adds surrounding context. The result of this
+individual function should not automatically be treated as the result of
+every requirement, control, or the entire run.</p>
+<p>Similarly, a process exit code is a separate signal. It cannot
+replace reading the assessment’s explanation.</p>
+</section>
+<section id="how-to-reproduce-the-existing-step-tests" class="guide-chapter">
+<h2>How to reproduce the existing step tests</h2>
+<p>To examine the same source revision locally:</p>
+<div class="guide-code"><pre><code>git clone https://github.com/ossf/pvtr-github-repo-scanner.git
+cd pvtr-github-repo-scanner
+
+git checkout 4120759c4e93a93ede75d6fa92af57a3fd0317e2
+
+Get-Content go.mod
+
+go test ./evaluation_plans/osps/docs `
+  -run &#39;^TestAcceptsVulnReports$&#39; `
+  -v -count=1</code></pre></div>
+<p>What these commands do:</p>
+<ul>
+<li><code>git clone</code> downloads the repository.</li>
+<li><code>git checkout</code> selects the exact source revision
+discussed here.</li>
+<li><code>Get-Content go.mod</code> lets you inspect its Go version and
+dependency requirements.</li>
+<li><code>go test</code> runs the relevant existing test.</li>
+<li><code>-v</code> prints individual test cases.</li>
+<li><code>-count=1</code> requests a fresh execution instead of reusing
+a cached successful result.</li>
+</ul>
+<p>Use a Go toolchain compatible with that revision’s
+<code>go.mod</code>. The first run may need network access to download
+dependencies.</p>
+<p>These fixture tests do not require a GitHub token. They exercise the
+decision function using constructed payloads.</p>
+<p><strong>Verification boundary:</strong> the command is provided for
+reproduction; it was not executed for this article. A passing result
+would verify these step-level cases, not a live CLI installation, GitHub
+data collection, or report-generation workflow.</p>
+</section>
+<section id="what-this-check-establishesand-what-it-leaves-open" class="guide-chapter">
+<h2>What this check establishes—and what it leaves open</h2>
+<p>This check is useful because it recognizes several reporting signals
+and preserves an important uncertainty state.</p>
+<p>Its boundaries are equally useful to understand:</p>
+<ul>
+<li>A declaration that reports are accepted does not prove that
+maintainers respond.</li>
+<li>A security policy’s presence does not establish that its
+instructions are complete.</li>
+<li>A private reporting setting does not establish the quality of the
+project’s response process.</li>
+<li>A step test does not prove that the loader collected the right
+values from GitHub.</li>
+<li>A source-based example is not evidence of a successful live
+assessment.</li>
+</ul>
+<p>To extend this walkthrough into a live experiment, the next task is
+to verify the collection path and generated report against a repository
+you control, recording the CLI version, scanner version, configuration,
+and actual output.</p>
+<p>For now, the central lesson is visible in a single function: a useful
+security assessment explains both <strong>what it concluded</strong> and
+<strong>what it was able to observe</strong>.</p>
+</section>
+</article></div></div></main><footer class="site-footer">
+  <div class="section-inner footer-inner">
+    <span>© <span id="year"></span> Harsh Popat. All rights reserved.</span>
+    <a href="#top">Back to top ↑</a>
+  </div>
+</footer><script src="script.js"></script></body></html>
