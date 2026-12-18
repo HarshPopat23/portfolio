@@ -16,6 +16,11 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="gemara-guidance.css">
   <link rel="stylesheet" href="gemara-case-studies.css">
+  <style>
+    @media (min-width: 801px) {
+      .guide-sidebar { max-height: calc(100vh - 125px); overflow-y: auto; scrollbar-width: thin; }
+    }
+  </style>
 </head>
 <body class="gemara-page case-study-page">
 <a class="guide-skip" href="#article">Skip to article</a>
@@ -68,20 +73,26 @@
     <div class="guide-layout">
       <aside class="guide-sidebar">
         <details class="guide-contents" open>
-          <summary>In this article <span>9 chapters</span></summary>
-          <nav aria-label="Article chapters"><ol>
+          <summary>In this article <span>15 sections</span></summary>
+          <nav aria-label="Article sections"><ol>
             <li><a href="#where-privateer-fits">01 / Where Privateer fits</a></li>
-<li><a href="#finos">02 / FINOS CCC: the challenge</a></li>
-<li><a href="#finos-implementation">03 / How cloud tests run</a></li>
-<li><a href="#finos-results">04 / Published FINOS results</a></li>
-<li><a href="#lfx">05 / LFX Insights: the challenge</a></li>
-<li><a href="#scanner-workflow">06 / How the scanner works</a></li>
-<li><a href="#guac-case-study">07 / Kusari and GUAC</a></li>
-<li><a href="#comparison">08 / Compare the approaches</a></li>
-<li><a href="#research-notes">09 / Research notes and sources</a></li>
+            <li><a href="#cloud-problem">02 / One rule, many clouds</a></li>
+            <li><a href="#behavioural-testing">03 / Beyond a checkbox</a></li>
+            <li><a href="#finos-implementation">04 / How cloud tests run</a></li>
+            <li><a href="#follow-a-control">05 / Recovering deleted storage</a></li>
+            <li><a href="#finos-results">06 / Published FINOS results</a></li>
+            <li><a href="#finos-impact">07 / FINOS impact and feedback</a></li>
+            <li><a href="#repository-problem">08 / Comparing repository security</a></li>
+            <li><a href="#scanner-workflow">09 / How the scanner works</a></li>
+            <li><a href="#branch-protection">10 / Protecting the primary branch</a></li>
+            <li><a href="#guac-case-study">11 / Kusari and GUAC</a></li>
+            <li><a href="#stakeholder-feedback">12 / User experiences</a></li>
+            <li><a href="#lfx-limits">13 / Limits of LFX Insights</a></li>
+            <li><a href="#comparison">14 / Compare the approaches</a></li>
+            <li><a href="#lessons">15 / What makes assessments useful</a></li>
           </ol></nav>
         </details>
-        <p class="guide-sidebar-note">New to the Privateer scanner? <a href="privateer-security-reporting.html">Follow one repository documentation check →</a><br><a href="gemara-real-world-case-studies.html">Explore Gemara's real-world integrations →</a></p>
+        <p class="guide-sidebar-note"><a href="#research-notes">Research notes and sources</a><br>New to the Privateer scanner? <a href="privateer-security-reporting.html">Follow one repository documentation check →</a><br><a href="gemara-real-world-case-studies.html">Explore Gemara's real-world integrations →</a></p>
       </aside>
       <article class="guide-content" aria-label="Privateer in the real world">
         <section id="the-problem" class="guide-chapter">
@@ -132,13 +143,13 @@
 <p>CCC maintains shared cloud integration infrastructure. Its <a href="https://ccc.finos.org/validators/">validator documentation</a> describes real services, test scenarios, common cloud API interfaces and publication of test reports. This is important: the evidence is drawn from integration testing, rather than merely checking whether a Terraform file contains an expected value.</p>
 <h3 id="finos-implementation">4. How the implementation works</h3>
 <p>The <a href="https://ccc.finos.org/architecture/">CCC architecture</a> goes from identifying cloud capabilities, to understanding threats, to defining controls, writing tests and performing validation. Privateer is the evaluation harness in the test and validation portion of that process.</p>
-<p>Here is the path through the source code. The code links in this case study refer to FINOS repository revision <code>147af96003dae2ec9fd77c9df4b49ee799607327</code> inspected for this article. This revision is not asserted to be the exact code used by every published run.</p>
+<p>Here is the path through the source code. The code links point to the FINOS main branch. I reviewed its latest available source on December 18, 2026; it is not necessarily the exact version used by every published run.</p>
 <ol>
 <li><strong>Define a requirement.</strong> A CCC catalog assigns an identifier to an assessment requirement. This identifier is the connection between the security expectation and the evidence.</li>
-<li><strong>Describe the test.</strong> <a href="https://github.com/finos/common-cloud-controls/tree/147af96003dae2ec9fd77c9df4b49ee799607327/modules/features">Gherkin feature files</a> express the test as steps describing what to do and what to expect. Godog is the Go test runner that executes these scenarios.</li>
-<li><strong>Choose a target.</strong> The <a href="https://github.com/finos/common-cloud-controls/blob/147af96003dae2ec9fd77c9df4b49ee799607327/cfi-testing/privateer-config/finos-integration/cloud-storage/azure-cloud-storage.yml">Azure storage configuration</a> identifies the plugin, cloud provider, resource, catalog versions and test identities. Credential placeholders are resolved at runtime. The inspected integration uses the configuration syntax supported by its pinned SDK; use that integration&#x27;s own documentation rather than assuming every current CLI release has identical setup.</li>
-<li><strong>Run the tests.</strong> The <a href="https://github.com/finos/common-cloud-controls/blob/147af96003dae2ec9fd77c9df4b49ee799607327/cfi-testing/run-compliance-tests.sh">CFI runner script</a> prepares the plugin and invokes Privateer. The plugin calls the behavioural runner, which uses cloud-specific implementations of a <a href="https://github.com/finos/common-cloud-controls/tree/147af96003dae2ec9fd77c9df4b49ee799607327/modules/cloud-api/object-storage">common Go object-storage interface</a>. Thus, equivalent services can share a test&#x27;s intent without pretending that their APIs are identical.</li>
-<li><strong>Collect and report results.</strong> The <a href="https://github.com/finos/common-cloud-controls/blob/147af96003dae2ec9fd77c9df4b49ee799607327/modules/ccc-behavioural-plugin/behavioural_steps.go">plugin implementation</a> converts the collected scenario findings into assessment steps. The <a href="https://github.com/finos/common-cloud-controls/blob/147af96003dae2ec9fd77c9df4b49ee799607327/.github/workflows/cfi-test.yml">GitHub Actions workflow</a> automates test execution and uploads the resulting artifacts.</li>
+<li><strong>Describe the test.</strong> <a href="https://github.com/finos/common-cloud-controls/tree/main/modules/features">Gherkin feature files</a> express the test as steps describing what to do and what to expect. Godog is the Go test runner that executes these scenarios.</li>
+<li><strong>Choose a target.</strong> The <a href="https://github.com/finos/common-cloud-controls/blob/main/cfi-testing/privateer-config/finos-integration/cloud-storage/azure-cloud-storage.yml">Azure storage configuration</a> identifies the plugin, cloud provider, resource, catalog versions and test identities. Credential placeholders are resolved at runtime. The inspected integration uses the configuration syntax supported by its pinned SDK; use that integration&#x27;s own documentation rather than assuming every current CLI release has identical setup.</li>
+<li><strong>Run the tests.</strong> The <a href="https://github.com/finos/common-cloud-controls/blob/main/cfi-testing/run-compliance-tests.sh">CFI runner script</a> prepares the plugin and invokes Privateer. The plugin calls the behavioural runner, which uses cloud-specific implementations of a <a href="https://github.com/finos/common-cloud-controls/tree/main/modules/cloud-api/object-storage">common Go object-storage interface</a>. Thus, equivalent services can share a test&#x27;s intent without pretending that their APIs are identical.</li>
+<li><strong>Collect and report results.</strong> The <a href="https://github.com/finos/common-cloud-controls/blob/main/modules/ccc-behavioural-plugin/behavioural_steps.go">plugin implementation</a> converts the collected scenario findings into assessment steps. The <a href="https://github.com/finos/common-cloud-controls/blob/main/.github/workflows/cfi-test.yml">GitHub Actions workflow</a> automates test execution and uploads the resulting artifacts.</li>
 </ol>
 <p>The simplified flow looks like this:</p>
 <figure class="case-figure case-pipeline">
@@ -157,11 +168,11 @@
 <div class="case-node case-gemara"><strong>Gemara evaluation + other CFI reports</strong><span>Trace evidence back to the requirement.</span></div>
 <figcaption>Conceptual FINOS CFI flow: requirements become tests, observations and structured evaluation results.</figcaption>
 </figure>
-<p>One detail I find especially useful is that the plugin does not treat a missing scenario as a successful one. In the inspected source, <a href="https://github.com/finos/common-cloud-controls/blob/147af96003dae2ec9fd77c9df4b49ee799607327/modules/reporters/privateer_results.go">ResultForScenario</a> maps a completed passing or failing scenario to a corresponding Gemara result with medium confidence. A scenario that was not executed produces <code>NotRun</code> with undetermined confidence. The evaluation suite also supplies a <code>NotRun</code> step for a catalog requirement without collected scenarios.</p>
+<p>One detail I find especially useful is that the plugin does not treat a missing scenario as a successful one. In the inspected source, <a href="https://github.com/finos/common-cloud-controls/blob/main/modules/reporters/privateer_results.go">ResultForScenario</a> maps a completed passing or failing scenario to a corresponding Gemara result with medium confidence. A scenario that was not executed produces <code>NotRun</code> with undetermined confidence. The evaluation suite also supplies a <code>NotRun</code> step for a catalog requirement without collected scenarios.</p>
 <p>The absence of test evidence is different from evidence that a test passed.</p>
 <h3 id="follow-a-control">5. Follow one real requirement: recovering deleted storage</h3>
 <p>Cloud storage must often protect data against accidental deletion. In CCC&#x27;s object-storage catalog, <code>CCC.ObjStor.CN03.AR01</code> addresses recovery of a deleted bucket within a defined period.</p>
-<p>The <a href="https://github.com/finos/common-cloud-controls/blob/147af96003dae2ec9fd77c9df4b49ee799607327/modules/features/object-storage/CCC.ObjStor/CCC-ObjStor-CN03-AR01.feature">actual Gherkin scenario</a> illustrates the mechanism.</p>
+<p>The <a href="https://github.com/finos/common-cloud-controls/blob/main/modules/features/object-storage/CCC.ObjStor/CCC-ObjStor-CN03-AR01.feature">actual Gherkin scenario</a> illustrates the mechanism.</p>
 <p>In plain language, the test creates a disposable storage container, removes it, checks the list of recoverable containers, and then attempts restoration. The test also makes assertions along the way. This is a source walkthrough, not a command to execute against production resources.</p>
 <p>If recovery really works, the test should find the deleted container and demonstrate that it can be restored. If an assertion fails first, later steps may be skipped. That distinction matters because failure to find a deleted container is not the same observation as a failed restoration request.</p>
 <h3 id="finos-results">6. What the published evidence actually shows</h3>
@@ -205,7 +216,7 @@
 <p>Imagine a librarian evaluating a thousand books for a school. Asking each publisher to fill out a completely different form creates an enormous amount of work. A common checklist makes comparison easier, but the librarian still needs reliable answers.</p>
 <p>The OpenSSF <a href="https://baseline.openssf.org/">Open Source Project Security Baseline (OSPS Baseline)</a> provides that shared set of expectations. The requirements are organized according to project maturity and subject area. The <a href="https://baseline.openssf.org/versions/2026-08-28">current Baseline version reviewed here</a> includes access control, release practices, documentation, licensing and other security topics.</p>
 <p><a href="https://insights.linuxfoundation.org/">LFX Insights</a> is a Linux Foundation platform that brings information about open-source projects into one place. Its Security &amp; Best Practices section presents controls assessment results.</p>
-<p>Where does Privateer enter the picture? The <a href="https://baseline.openssf.org/maintainers.html">official Baseline maintainer guide</a> explicitly identifies the Privateer GitHub repository plugin as the engine behind the LFX Insights Baseline evaluation. This is independently supported by the <a href="https://github.com/ossf/pvtr-github-repo-scanner/blob/9b4e1505acb57d888c0b7af89d0a017a69ca00c5/README.md">scanner&#x27;s own documentation</a>.</p>
+<p>Where does Privateer enter the picture? The <a href="https://baseline.openssf.org/maintainers.html">official Baseline maintainer guide</a> explicitly identifies the Privateer GitHub repository plugin as the engine behind the LFX Insights Baseline evaluation. This is independently supported by the <a href="https://github.com/ossf/pvtr-github-repo-scanner/blob/main/README.md">scanner&#x27;s own documentation</a>.</p>
 <h3 id="scanner-workflow">9. What the scanner does underneath the dashboard</h3>
 <p>The open-source implementation is the <a href="https://github.com/ossf/pvtr-github-repo-scanner">Privateer GitHub repository scanner</a>. It loads OSPS catalogs, collects GitHub repository observations and evaluates the relevant requirements through the Privateer SDK.</p>
 <p>The conceptual journey is:</p>
@@ -222,12 +233,12 @@
 <figcaption>Conceptual documented integration, not an internal LFX backend deployment diagram.</figcaption>
 </figure>
 <p>A GitHub API response can tell the scanner about repository settings. A Security Insights YAML file can provide machine-readable declarations about topics that are harder to infer from API settings alone.</p>
-<p>The <a href="https://github.com/ossf/pvtr-github-repo-scanner/blob/9b4e1505acb57d888c0b7af89d0a017a69ca00c5/main.go">scanner entry point</a> registers the data loader, target metadata, reference catalogs and attached assessment steps. The <a href="https://github.com/ossf/pvtr-github-repo-scanner/blob/9b4e1505acb57d888c0b7af89d0a017a69ca00c5/evaluation_plans/evaluation-plans.go">evaluation plan</a> connects requirement identifiers to functions in Go.</p>
+<p>The <a href="https://github.com/ossf/pvtr-github-repo-scanner/blob/main/main.go">scanner entry point</a> registers the data loader, target metadata, reference catalogs and attached assessment steps. The <a href="https://github.com/ossf/pvtr-github-repo-scanner/blob/main/evaluation_plans/evaluation-plans.go">evaluation plan</a> connects requirement identifiers to functions in Go.</p>
 <p>This is the publicly inspectable scanner architecture. The exact LFX internal scheduling, deployment version, configuration and ingestion implementation were not publicly established in the sources I reviewed. The diagram shows the documented integration, not a claim about unobserved backend services.</p>
 <h3 id="branch-protection">10. A closer look at protecting the primary branch</h3>
 <p>Consider <code>OSPS-AC-03.01</code> in the August 2026 Baseline. In plain language, it requires an enforcement mechanism that stops direct changes to a project&#x27;s primary branch.</p>
 <p>Imagine a school noticeboard that should only be updated after a teacher approves the notice. It is not enough to say that direct editing is discouraged. The system must prevent the edit.</p>
-<p>The scanner&#x27;s <a href="https://github.com/ossf/pvtr-github-repo-scanner/blob/9b4e1505acb57d888c0b7af89d0a017a69ca00c5/evaluation_plans/osps/access_control/steps.go">BranchProtectionRestrictsPushes function</a> reads the observed branch protection and repository metadata.</p>
+<p>The scanner&#x27;s <a href="https://github.com/ossf/pvtr-github-repo-scanner/blob/main/evaluation_plans/osps/access_control/steps.go">BranchProtectionRestrictsPushes function</a> reads the observed branch protection and repository metadata.</p>
 <p>Here are three illustrative inputs to the inspected implementation. These are not results from a new GUAC scan.</p>
 <div class="guide-table" role="region" tabindex="0" aria-label="10. A closer look at protecting the primary branch; scroll horizontally if needed">
 <table><thead><tr><th scope="col">Observed evidence</th><th scope="col">Step result</th><th scope="col">Assigned confidence</th></tr></thead><tbody>
@@ -295,7 +306,7 @@
 </section>
 <section class="guide-chapter" id="research-notes">
 <h2>Research and verification notes</h2>
-<p>This article is a public-source case study, not an independent production audit. Research was carried out on December 18, 2026 using the official documentation, public GitHub code and published result pages linked above. The FINOS scenario counts describe the dated artifact; they can change as subsequent integrations run. The scanner code examples were inspected at revision <code>9b4e1505acb57d888c0b7af89d0a017a69ca00c5</code>, not identified as the binary used in GUAC&#x27;s 2025 pilot.</p>
+<p>This article is a public-source case study, not an independent production audit. Research was carried out on December 18, 2026 using the official documentation, public GitHub code and published result pages linked above. The FINOS scenario counts describe the dated artifact; they can change as subsequent integrations run. The scanner code examples were inspected using the latest main-branch source available on December 18, 2026. This does not establish which scanner binary was used in GUAC&#x27;s 2025 pilot. The source links follow the main branches and may reflect later changes.</p>
 <p>No cloud tests or GUAC repository scans were performed for the article. Exact internal LFX deployment details, independently measured time savings, financial impacts, private bank deployments and direct adopter interviews were not available. The FINOS raw Gemara output could not be retrieved in this research session, although the published report links to it. All illustrative examples are marked accordingly.</p>
 </section>
 <section class="guide-chapter" id="further-reading">
