@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gemara in the Real World: Red Hat and FINOS CCC | Harsh Popat</title>
+  <meta name="description" content="Two source-linked case studies of Gemara in Red Hat compliance engineering and FINOS Common Cloud Controls, from requirements to assessment evidence.">
+  <link rel="canonical" href="https://harshpopat.vercel.app/gemara-real-world-case-studies.html">
+  <meta property="og:title" content="Gemara in the Real World: Red Hat and FINOS CCC | Harsh Popat">
+  <meta property="og:description" content="Two source-linked case studies of Gemara in Red Hat compliance engineering and FINOS Common Cloud Controls, from requirements to assessment evidence.">
+  <meta property="og:url" content="https://harshpopat.vercel.app/gemara-real-world-case-studies.html">
+  <meta property="og:type" content="article">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="gemara-guidance.css">
+  <link rel="stylesheet" href="gemara-case-studies.css">
+</head>
+<body class="gemara-page case-study-page">
+<a class="guide-skip" href="#article">Skip to article</a>
+<header class="site-header" id="top">
+  <div class="header-inner">
+    <a href="index.html" class="logo">Harsh Popat<span class="logo-dot">.</span></a>
+    <nav class="nav" id="nav" aria-label="Main navigation">
+      <a href="about.html">About</a>
+      <a href="open-source.html">Open Source</a>
+      <a href="projects.html">Projects</a>
+      <a href="skills.html">Skills</a>
+      <a href="achievements.html">Achievements</a>
+      <a href="writings.html" aria-current="location">Writings</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <a href="Harsh_Popat_Resume.pdf" class="btn btn-ghost" download>Resume</a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+<main id="article" tabindex="-1">
+  <div class="guide-wrap">
+    <a class="guide-back" href="writings.html">← Back to Writings</a>
+    <header class="guide-hero">
+      <div>
+        <p class="guide-kicker">FIELD NOTES / GEMARA</p>
+        <h1>Gemara in the<br><em>real world.</em></h1>
+        <p class="guide-deck">How Red Hat and FINOS Common Cloud Controls connect security requirements to the systems, checks and evidence that make them meaningful.</p>
+        <p class="guide-meta">By Harsh Popat <span aria-hidden="true">/</span> <time datetime="2026-12-18">18 December 2026</time> <span aria-hidden="true">/</span> Case study</p>
+        <div class="guide-actions">
+          <a href="#the-problem" class="btn btn-primary">Start reading ↓</a>
+          <a href="#follow-a-control" class="btn btn-outline">Trace a real control</a>
+        </div>
+      </div>
+      <figure class="guide-overview case-hero-figure">
+        <div class="case-node case-definition"><strong>Security intent</strong><span>What are we trying to protect?</span></div>
+        <div class="case-arrow" aria-hidden="true">↓</div>
+        <div class="case-node case-gemara"><strong>Gemara</strong><span>Structured requirements and relationships</span></div>
+        <div class="case-branches">
+          <div class="case-branch"><span aria-hidden="true">↓</span><div class="case-node case-redhat"><strong>Red Hat</strong><span>ComplyTime<br>Assessment evidence</span></div></div>
+          <div class="case-branch"><span aria-hidden="true">↓</span><div class="case-node case-finos"><strong>FINOS CCC</strong><span>Cloud controls<br>Behavioral tests</span></div></div>
+        </div>
+        <figcaption>Two implementations of a shared idea: separate the requirement from the way it is checked.</figcaption>
+      </figure>
+    </header>
+    <div class="guide-layout">
+      <aside class="guide-sidebar">
+        <details class="guide-contents" open>
+          <summary>In this article <span>9 chapters</span></summary>
+          <nav aria-label="Article chapters"><ol>
+            <li><a href="#the-problem">01 / The problem</a></li>
+            <li><a href="#the-model">02 / What Gemara connects</a></li>
+            <li><a href="#red-hat">03 / Red Hat and ComplyTime</a></li>
+            <li><a href="#red-hat-evidence">04 / Evidence reuse and impact</a></li>
+            <li><a href="#finos">05 / FINOS CCC</a></li>
+            <li><a href="#follow-a-control">06 / Follow a real control</a></li>
+            <li><a href="#industry">07 / RBC and Morgan Stanley</a></li>
+            <li><a href="#comparison">08 / Compare the two approaches</a></li>
+            <li><a href="#conclusion">09 / Lessons and references</a></li>
+          </ol></nav>
+        </details>
+        <p class="guide-sidebar-note">Start with the problem, or follow the public source files to see how a requirement becomes a test.<br><a href="gemara-guidance-catalog.html">New to Gemara? Start with my Guidance Catalog guide →</a></p>
+      </aside>
+      <article class="guide-content" aria-label="Gemara in the real world">
+        <section id="the-problem" class="guide-chapter">
+          <h2>01 / Three questions, one locked door</h2>
+          <p>Imagine that three teachers are responsible for inspecting the same school library. One asks whether books can be stolen. Another asks whether strangers can enter after school. A third asks whether valuable equipment is protected.</p>
+          <p>Each teacher has a different checklist. But part of the answer might be the same: check that the door locks, record the result, and make sure the evidence refers to the correct door.</p>
+          <p>Now replace the school library with a company running software on hundreds of servers. Its engineers may have internal security policies, commercial audit requirements and regulatory obligations. Different teams might repeatedly test the same technical property, collect similar evidence and produce reports in incompatible formats.</p>
+          <p>The question is not simply <em>how can we scan faster?</em> It is <strong>how can we connect what an organization wants to achieve with what its systems actually do?</strong></p>
+          <figure class="case-figure">
+            <div class="case-branches case-three">
+              <div class="case-node"><strong>Framework A</strong><span>Protect data</span></div>
+              <div class="case-node"><strong>Framework B</strong><span>Secure transport</span></div>
+              <div class="case-node"><strong>Internal policy</strong><span>Encrypt connections</span></div>
+            </div>
+            <div class="case-arrow" aria-hidden="true">↓</div>
+            <div class="case-node case-definition"><strong>Map equivalent requirements</strong><span>Check the meaning, scope and specificity first.</span></div>
+            <div class="case-arrow" aria-hidden="true">↓</div>
+            <div class="case-node case-gemara"><strong>Relevant technical assessment</strong><span>Collect evidence that can support more than one mapped requirement.</span></div>
+            <figcaption>An illustration of the reuse opportunity, not a claim that all security frameworks are equivalent.</figcaption>
+          </figure>
+          <p>In this article, we will look at two public implementations of <a href="https://gemara.openssf.org/">Gemara</a>: Red Hat's compliance engineering work through ComplyTime, and FINOS Common Cloud Controls (CCC). We will distinguish what their documentation and code establish from what we can reasonably infer.</p>
+        </section>
+
+        <section id="the-model" class="guide-chapter">
+          <h2>02 / What Gemara actually connects</h2>
+          <p>Gemara stands for the GRC Engineering Model for Automated Risk Assessment. GRC means governance, risk and compliance. Think of it as a shared vocabulary for the different activities involved in building and operating secure systems.</p>
+          <p>The <a href="https://gemara.openssf.org/model/">model</a>, <a href="https://github.com/gemaraproj/gemara">CUE schemas</a> and <a href="https://github.com/gemaraproj/go-gemara">Go SDK</a> serve three distinct purposes. The model explains the relationships. The schemas define how data is structured. The SDK lets a program work with that data.</p>
+          <figure class="case-figure">
+            <ol class="case-layers">
+              <li><b>1</b><div><strong>Vectors and guidance</strong><span>Understand possible problems and give direction.</span></div></li>
+              <li><b>2</b><div><strong>Capabilities, threats and controls</strong><span>Describe what can go wrong and what should prevent it.</span></div></li>
+              <li><b>3</b><div><strong>Risk and policy</strong><span>Decide which requirements an organization adopts.</span></div></li>
+              <li class="case-pivot"><b>4</b><div><strong>Sensitive activities</strong><span>Build, deploy and operate the system being assessed.</span></div></li>
+              <li class="case-measure"><b>5</b><div><strong>Evaluation</strong><span>Find out whether requirements are satisfied.</span></div></li>
+              <li class="case-measure"><b>6</b><div><strong>Enforcement</strong><span>Block or correct unacceptable outcomes.</span></div></li>
+              <li class="case-measure"><b>7</b><div><strong>Audit and continuous monitoring</strong><span>Review effectiveness and observe changes over time.</span></div></li>
+            </ol>
+            <figcaption>Adapted from <a href="https://gemara.openssf.org/model/04-the-model">the seven-layer model</a>. A tool need not implement all seven layers to be useful.</figcaption>
+          </figure>
+          <p>Returning to the library analogy: the rule about protecting books is not the lock, the lock is not the inspection, and an inspection record is not an audit of the entire school. These are different activities with different responsibilities.</p>
+          <p>For a closer look at the schema authoring side, see <a href="gemara-guidance-catalog.html">Understanding Gemara Guidance Catalogs</a>. Here, our focus is on what happens when real organizations connect these kinds of artifacts to engineering work.</p>
+        </section>
+
+        <section id="red-hat" class="guide-chapter">
+          <h2>03 / Red Hat: from compliance content to evidence</h2>
+          <p>Red Hat's products span operating systems and cloud-native infrastructure. At such a scale, independently maintaining assessment definitions and repeatedly collecting evidence can become difficult. The company's <a href="https://access.redhat.com/security/strategic-approach-compliance">official compliance strategy</a> identifies its own compliance operations as the origin of the Gemara and ComplyTime initiatives.</p>
+          <p><a href="https://complytime.dev/">ComplyTime</a> is an open-source ecosystem designed to coordinate compliance assessment without tying the entire workflow to a single scanner. Its CLI, <a href="https://github.com/complytime/complyctl">complyctl</a>, provides a concrete public example of Gemara usage.</p>
+          <figure class="case-figure case-pipeline">
+            <div class="case-node case-definition"><strong>Gemara Policy + Control Catalog</strong><span>What must be assessed?</span></div>
+            <div class="case-arrow" aria-hidden="true">↓</div>
+            <div class="case-node"><strong>OCI registry</strong><span>Distribute versioned policy content.</span></div>
+            <div class="case-arrow" aria-hidden="true">↓</div>
+            <div class="case-node case-redhat"><strong>complyctl</strong><span>Resolve requirements and coordinate providers.</span></div>
+            <div class="case-arrow" aria-hidden="true">↓</div>
+            <div class="case-branches">
+              <div class="case-node"><strong>OpenSCAP</strong><span>System inspection</span></div>
+              <div class="case-node"><strong>Other providers</strong><span>Other assessment methods</span></div>
+            </div>
+            <div class="case-arrow" aria-hidden="true">↓</div>
+            <div class="case-node case-gemara"><strong>Gemara Evaluation Log</strong><span>Associate findings with the original requirements.</span></div>
+            <div class="case-arrow" aria-hidden="true">↓</div>
+            <div class="case-branches case-three">
+              <div class="case-node"><strong>OSCAL</strong></div><div class="case-node"><strong>Markdown</strong></div><div class="case-node"><strong>SARIF</strong></div>
+            </div>
+            <figcaption>Simplified public ComplyTime workflow. Report formats are alternatives; the diagram does not imply that each format is first written to disk and then converted.</figcaption>
+          </figure>
+          <h3>Four different jobs, not four competing tools</h3>
+          <div class="guide-table" role="region" tabindex="0" aria-label="ComplyTime technologies and responsibilities; scroll horizontally if needed">
+            <table><thead><tr><th scope="col">Technology</th><th scope="col">Job</th></tr></thead><tbody>
+              <tr><td>Gemara</td><td>Represent requirements and results as structured artifacts.</td></tr>
+              <tr><td>ComplyTime</td><td>Coordinate the work and assemble assessment results.</td></tr>
+              <tr><td>OpenSCAP</td><td>Perform relevant technical assessments.</td></tr>
+              <tr><td>OSCAL</td><td>Exchange standardized reports with downstream compliance systems.</td></tr>
+            </tbody></table>
+          </div>
+          <p><a href="https://pages.nist.gov/OSCAL/">OSCAL</a> is a NIST standard. ComplyTime's accepted <a href="https://complytime.dev/docs/projects/complytime/adrs/0002-gemara-supersedes-oscal-input/">ADR 0002</a>, dated February 1, 2026, explains the decision to move compliance authoring and native runtime inputs from OSCAL to Gemara while retaining OSCAL output. The team chose a more direct authoring model without cutting off consumers that need the existing interchange format.</p>
+          <h3>Where is Gemara in the actual code?</h3>
+          <p>The following links are pinned to complyctl commit <code>adb852d</code> so readers can inspect the same source snapshot.</p>
+          <ul>
+            <li><a href="https://github.com/complytime/complyctl/blob/adb852dea72858fce74d8a111f5440095f443a27/go.mod"><code>go.mod</code></a> declares the Go SDK dependency: <code>github.com/gemaraproj/go-gemara v0.13.0</code>.</li>
+            <li><a href="https://github.com/complytime/complyctl/blob/adb852dea72858fce74d8a111f5440095f443a27/internal/policy/resolver.go"><code>internal/policy/resolver.go</code></a> represents parsed control catalogs with <code>*gemara.ControlCatalog</code> and tracks the association between an assessment plan and its requirement.</li>
+            <li><a href="https://github.com/complytime/complyctl/blob/adb852dea72858fce74d8a111f5440095f443a27/internal/output/evaluator.go"><code>internal/output/evaluator.go</code></a> assembles provider results into a <code>gemara.EvaluationLog</code> for a target.</li>
+          </ul>
+          <p>So Gemara is visible at both ends of the implementation. The software reads structured definitions, then produces structured findings. The scanner still has the job of observing the system.</p>
+          <h3>Try the documented workflow</h3>
+          <p>The <a href="https://complytime.dev/docs/getting-started/">ComplyTime getting-started guide</a> walks through a CIS Fedora Level 1 Server policy. Follow its installation, workspace configuration and provider prerequisites before running these commands. The policy ID below belongs to that example.</p>
+          <div class="guide-code">
+            <div class="guide-code-bar"><span>Terminal / after configuration</span><button class="copy-code" type="button" data-code="comply-commands" hidden>Copy</button></div>
+            <pre tabindex="0" aria-label="ComplyTime commands"><code id="comply-commands">complyctl get
+complyctl list
+complyctl generate --policy-id cis-fedora-l1-server
+complyctl scan --policy-id cis-fedora-l1-server</code></pre>
+          </div>
+          <p><code>get</code> retrieves the policy. <code>list</code> lets you inspect the cache. <code>generate</code> prepares the assessment configuration. <code>scan</code> runs the assessment. For consumers that need OSCAL results, the guide also uses:</p>
+          <div class="guide-code">
+            <div class="guide-code-bar"><span>Terminal / alternate report format</span><button class="copy-code" type="button" data-code="oscal-command" hidden>Copy</button></div>
+            <pre tabindex="0" aria-label="OSCAL report command"><code id="oscal-command">complyctl scan --policy-id cis-fedora-l1-server --format oscal</code></pre>
+          </div>
+          <p>Look for output under <code>./.complytime/scan/</code> as described in the guide. A successful command exit does not guarantee that every control passed. You must read the assessment findings. These are documented commands, not the output of a scan performed for this article or a disclosure of Red Hat's private infrastructure.</p>
+        </section>
+
+        <section id="red-hat-evidence" class="guide-chapter">
+          <h2>04 / Red Hat: why evidence reuse matters</h2>
+          <p>Return to our library. Suppose a teacher records that the door locked at 5 p.m. Another teacher's checklist asks the same question for the same door, at the same time. Repeating the inspection may not be necessary. But if the second teacher needs proof that the emergency exit opens from the inside, the first inspection cannot answer that question.</p>
+          <p>Similarly, Red Hat discusses reusing RHEL 9 assessment information across appropriately mapped compliance obligations in its <a href="https://access.redhat.com/security/strategic-approach-compliance">strategic approach to compliance</a>. The opportunity is to avoid unnecessary duplication, while preserving the meaning of the evidence.</p>
+          <div class="case-callout"><strong>When can evidence be reused?</strong><p>Check that the requirement, target, environment, assessment method, freshness and assurance level match the receiving obligation. A mapping is not a proof of equivalence, and older evidence may no longer describe the current system.</p></div>
+          <h3>What has actually been delivered?</h3>
+          <p>Red Hat's <a href="https://www.redhat.com/en/resources/product-security-risk-report-2025">2025 Product Security Risk Report</a>, published in April 2026, reports a completed proof of concept. The company says the work demonstrated its plugin architecture, with complyctl included in Fedora 42, and showed that tooling could evolve without disrupting existing systems. The next phase, a Kubernetes-native continuous evidence pipeline, was still described as under development in that report.</p>
+          <div class="guide-table" role="region" tabindex="0" aria-label="Red Hat implementation status; scroll horizontally if needed">
+            <table><thead><tr><th scope="col">Milestone</th><th scope="col">Documented status</th></tr></thead><tbody>
+              <tr><td>Proof of concept</td><td><span class="case-status case-positive">Reported complete</span></td></tr>
+              <tr><td>complyctl in Fedora 42</td><td><span class="case-status case-positive">Reported available</span></td></tr>
+              <tr><td>Kubernetes-native evidence pipeline</td><td><span class="case-status">In development as of report</span></td></tr>
+              <tr><td>Measured savings or organization-wide rollout</td><td>Not established by the public sources reviewed here.</td></tr>
+            </tbody></table>
+          </div>
+          <p>The expected engineering benefits are easier evidence reuse, less scanner coupling and clearer traceability. Those are plausible benefits supported by the architecture; they should not be mistaken for independently measured cost reductions or proof that every Red Hat product is compliant.</p>
+        </section>
+
+        <section id="finos" class="guide-chapter">
+          <h2>05 / FINOS CCC: one security language for many clouds</h2>
+          <p>Now imagine three libraries designed by different architects. Each uses a different kind of lock. The security objective is still the same, but the instructions for installing and checking each lock are different.</p>
+          <p>Financial institutions face a similar challenge with AWS, Microsoft Azure and Google Cloud. Cloud services perform similar functions, but their configuration and interfaces differ. If a security team writes each policy entirely in cloud-provider-specific terms, it becomes harder to compare results.</p>
+          <p><a href="https://ccc.finos.org/">FINOS Common Cloud Controls</a> (CCC) defines common security objectives for cloud services in financial services. FINOS is the Financial Open Source Foundation. CCC is a collaborative project, not a cloud scanner or a company.</p>
+          <p>Gemara's own <a href="https://gemara.openssf.org/model/">model history</a> credits CCC and the OpenSSF Open Source Project Security Baseline with helping shape its layered concepts. The relationship grew through practical work, not just a later file-format integration.</p>
+          <p>Today, the <a href="https://ccc.finos.org/ecosystems/gemara/">official CCC integration page</a> explains that its capability, threat and control catalogs follow Gemara-compatible schemas. This primarily gives the project a structured way to express Layer 2 security knowledge.</p>
+          <div class="guide-table" role="region" tabindex="0" aria-label="CCC catalog roles; scroll horizontally if needed">
+            <table><thead><tr><th scope="col">Artifact</th><th scope="col">Question it answers</th></tr></thead><tbody>
+              <tr><td>Capability Catalog</td><td>What can the service do?</td></tr>
+              <tr><td>Threat Catalog</td><td>What could go wrong with those capabilities?</td></tr>
+              <tr><td>Control Catalog</td><td>What security outcomes could mitigate those threats?</td></tr>
+              <tr><td>Assessment requirement</td><td>Which precise condition should be verified?</td></tr>
+            </tbody></table>
+          </div>
+          <p>CCC can then supply a shared definition to engineering teams, which remain responsible for implementing and assessing it correctly in their environments.</p>
+        </section>
+
+        <section id="follow-a-control" class="guide-chapter">
+          <h2>06 / Follow one real requirement through CCC</h2>
+          <p>Rather than discussing interoperability in the abstract, let's read the sources. The next four identifiers come from CCC commit <code>147af96</code>. The explanations are shortened in my own words; the links lead to the actual entries.</p>
+          <figure class="case-figure case-trace">
+            <div class="case-node case-definition"><code>CCC.Core.CP01</code><strong>Capability</strong><span>Encrypt data during transmission.</span><a href="https://github.com/finos/common-cloud-controls/blob/147af96003dae2ec9fd77c9df4b49ee799607327/catalogs/core/core/capabilities.yaml">Capability source →</a></div>
+            <div class="case-trace-link">Affected by <span aria-hidden="true">↓</span></div>
+            <div class="case-node case-threat"><code>CCC.Core.TH02</code><strong>Threat</strong><span>Information could be intercepted in transit.</span><a href="https://github.com/finos/common-cloud-controls/blob/147af96003dae2ec9fd77c9df4b49ee799607327/catalogs/core/core/threats.yaml">Threat source →</a></div>
+            <div class="case-trace-link">Mitigated by <span aria-hidden="true">↓</span></div>
+            <div class="case-node case-control"><code>CCC.Core.CN01</code><strong>Control</strong><span>Protect communications through encryption.</span><a href="https://github.com/finos/common-cloud-controls/blob/147af96003dae2ec9fd77c9df4b49ee799607327/catalogs/core/core/controls.yaml">Control source →</a></div>
+            <div class="case-trace-link">Contains <span aria-hidden="true">↓</span></div>
+            <div class="case-node case-gemara"><code>CCC.Core.CN01.AR01</code><strong>Assessment requirement</strong><span>Use a TLS handshake and TLS 1.3 or later on applicable exposed non-SSH ports.</span></div>
+            <figcaption>The threat references the capability; the control references the threat and contains the assessment requirement. The arrows show the conceptual progression, not the direction of every stored reference.</figcaption>
+          </figure>
+          <h3>Why the identifiers matter</h3>
+          <p>If the intended protection changes, a developer can follow the relationships to identify related threats and assessment requirements. An evaluator can refer to the same requirement identifier instead of relying on a loose text match.</p>
+          <p>The requirement is also context-sensitive. In the source, the applicability list includes <code>tlp-green</code>, <code>tlp-amber</code> and <code>tlp-red</code>. Read the catalog's context definitions before applying it: it is not an unconditional assertion about every cloud resource.</p>
+          <h3>From a catalog entry to a test</h3>
+          <p>The corresponding <a href="https://github.com/finos/common-cloud-controls/blob/147af96003dae2ec9fd77c9df4b49ee799607327/modules/features/generic/CCC.Core/CCC-Core-CN01-AR01.feature">public feature file</a> uses the same assessment requirement ID. It includes behavioral scenarios for accepting TLS 1.3, rejecting earlier versions and inspecting protocol support.</p>
+          <p>Consider the following illustrative observations for an applicable, exposed non-SSH endpoint. They are expected interpretations, not actual cloud-scan results.</p>
+          <div class="guide-table" role="region" tabindex="0" aria-label="Illustrative TLS assessment outcomes; scroll horizontally if needed">
+            <table><thead><tr><th scope="col">Observation</th><th scope="col">What it tells us</th></tr></thead><tbody>
+              <tr><td>TLS 1.3 works; older versions are rejected</td><td><span class="case-status case-positive">Supports a pass</span> for the tested protocol condition, if coverage and applicability are sufficient.</td></tr>
+              <tr><td>TLS 1.2 remains accepted</td><td><span class="case-status case-negative">Failure evidence</span> for the applicable minimum-version requirement.</td></tr>
+              <tr><td>The harness cannot reach the endpoint</td><td><span class="case-status">Inconclusive</span> by itself. It does not establish the required TLS behavior.</td></tr>
+            </tbody></table>
+          </div>
+          <p>A subtle but important example is the <a href="https://github.com/finos/common-cloud-controls/blob/147af96003dae2ec9fd77c9df4b49ee799607327/modules/features/kubernetes/CCC.Core/CCC-Core-CN01-AR01.feature">Kubernetes-specific feature</a>. It marks certain tests <code>@NotTestable</code> because a separate private-API requirement leaves the harness without a public port to probe.</p>
+          <blockquote><p>Not having enough information to evaluate a condition is different from proving that the condition is satisfied.</p></blockquote>
+          <p>That is the practical distinction between a security objective, an executable test and sufficient evidence. A valid Gemara artifact cannot establish TLS behavior without the appropriate observation.</p>
+        </section>
+
+        <section id="industry" class="guide-chapter">
+          <h2>07 / Where financial institutions use CCC</h2>
+          <p>FINOS's <a href="https://www.finos.org/multi-cloud-compliance-tax-ccc-rbc-morgan-stanley">November 2026 case study</a> describes progress at two member firms. These are examples of CCC usage; they are not proof of organization-wide direct Gemara SDK deployment.</p>
+          <h3>Royal Bank of Canada: governance and mapping</h3>
+          <p>At the Open Source in Finance Forum in Toronto in March 2026, RBC principal cloud security architect Maxime Coquerel described mapping CCC objectives into the bank's cloud security framework. An object-storage transport-encryption requirement can retain its intent while Azure Policy and AWS Config provide different cloud-native technical mechanisms.</p>
+          <figure class="case-figure">
+            <div class="case-node case-definition"><strong>CCC security objective</strong></div>
+            <div class="case-arrow" aria-hidden="true">↓</div>
+            <div class="case-node case-finos"><strong>RBC Cloud Security Framework</strong><span>Map shared intent to internal requirements.</span></div>
+            <div class="case-arrow" aria-hidden="true">↓</div>
+            <div class="case-branches">
+              <div class="case-node"><strong>Azure Policy</strong><span>Azure Storage</span></div>
+              <div class="case-node"><strong>AWS Config</strong><span>Amazon S3</span></div>
+            </div>
+            <figcaption>Conceptual view of the example discussed by RBC, not a diagram of the bank's private systems.</figcaption>
+          </figure>
+          <p>Coquerel described more consistent reviews and opportunities to reuse assessments rather than duplicate work. <a href="https://youtu.be/rZZGisQBzcQ">Watch the original presentation.</a></p>
+          <h3>Morgan Stanley: verifying managed Kubernetes</h3>
+          <p>At the London forum in June 2026, cloud lead Dave Reeve outlined a shared CCC baseline for Kubernetes environments, backed by Terraform reference implementations and behavioral tests. A common requirement can anchor evaluation across providers even when the deployment details differ.</p>
+          <figure class="case-figure">
+            <div class="case-node case-definition"><strong>Shared CCC Kubernetes requirements</strong></div>
+            <div class="case-arrow" aria-hidden="true">↓</div>
+            <div class="case-branches case-three">
+              <div class="case-node"><strong>AKS</strong><span>Azure</span></div>
+              <div class="case-node"><strong>EKS</strong><span>AWS</span></div>
+              <div class="case-node"><strong>GKE</strong><span>Google Cloud</span></div>
+            </div>
+            <div class="case-arrow" aria-hidden="true">↓</div>
+            <div class="case-node case-gemara"><strong>Behavioral verification</strong><span>Check each environment against the shared expectations.</span></div>
+            <figcaption>The approach presented at the forum. Different blueprints can be evaluated against common security objectives.</figcaption>
+          </figure>
+          <p>FINOS subsequently reported the managed Kubernetes catalog, revisions to twelve existing catalogs, a CCC-oriented AKS Terraform contribution from Morgan Stanley's Yash Gandhi and active cross-cloud behavioral testing. <a href="https://youtu.be/NHvf31wJ2Ig">Watch Dave Reeve's presentation.</a></p>
+          <p>These are useful public milestones and practitioner perspectives. Neither the presentations nor the project case study establish a measured return on investment, full control coverage, or deployment across every bank system.</p>
+        </section>
+
+        <section id="comparison" class="guide-chapter">
+          <h2>08 / The same model, two different purposes</h2>
+          <div class="guide-table" role="region" tabindex="0" aria-label="Comparison of Red Hat and FINOS CCC; scroll horizontally if needed">
+            <table><thead><tr><th scope="col">Question</th><th scope="col">Red Hat / ComplyTime</th><th scope="col">FINOS CCC</th></tr></thead><tbody>
+              <tr><td>Why?</td><td>Reduce assessment fragmentation and evidence toil.</td><td>Align security objectives across cloud providers.</td></tr>
+              <tr><td>Where?</td><td>Compliance automation tool and provider workflow.</td><td>Capability, threat and control catalogs.</td></tr>
+              <tr><td>How?</td><td>Native Gemara policy/catalog inputs and evaluation log output.</td><td>Structured catalog entries linked to security tests.</td></tr>
+              <tr><td>Potential value</td><td>Portable definitions, less scanner coupling, reusable findings.</td><td>Common language, clearer coverage and consistent expectations.</td></tr>
+              <tr><td>Evidence</td><td>Source code, architecture decision and security report.</td><td>Catalogs, feature files, case study and presentations.</td></tr>
+            </tbody></table>
+          </div>
+          <p>The Red Hat case shows the operational side: how a tool consumes structured compliance content and returns structured findings. The FINOS case shows the knowledge side: how an ecosystem represents the intended security properties independently of specific infrastructure.</p>
+          <h3>What Gemara does not do automatically</h3>
+          <p>A schema cannot decide whether a requirement is sensible, whether two regulations are equivalent, whether a scanner has adequate coverage, or whether an auditor has sufficient evidence. All of those decisions still matter.</p>
+          <p>Schema versions must also remain compatible with tools and producers. A consumer should not silently claim support for a constraint it cannot enforce. And an evaluation from yesterday may no longer describe the system after today's deployment.</p>
+        </section>
+
+        <section id="conclusion" class="guide-chapter">
+          <h2>09 / A small experiment for your own project</h2>
+          <p>Take a single requirement from your own application. For example, a protected API must reject a request without authorization.</p>
+          <ol>
+            <li>Write down the capability and the threat it introduces.</li>
+            <li>Define a control and a narrowly testable assessment requirement.</li>
+            <li>Adopt the requirement in a policy with the relevant scope.</li>
+            <li>Write an assessment that checks both an authorized request and an unauthorized request.</li>
+            <li>Record the actual observed results, including cases that could not be evaluated, and connect them back to the requirement.</li>
+          </ol>
+          <p>Start with <a href="https://gemara.openssf.org/tutorials/first-control-catalog/">Gemara's first Control Catalog tutorial</a>, rather than trying to model an entire organization at once. If you cannot explain why a requirement exists or what evidence would establish it, that is a useful question to resolve before expanding the implementation.</p>
+          <p>That is the lesson I take from both cases: compliance can be part of engineering, rather than a separate exercise performed after the system is finished. Gemara supplies a common structure for the conversation. The quality of the definitions, implementations and evidence remains our responsibility.</p>
+          <h3>Sources and further reading</h3>
+          <ul class="case-sources">
+            <li><a href="https://gemara.openssf.org/model/">Gemara model and its history</a> · Conceptual foundations.</li>
+            <li><a href="https://gemara.openssf.org/model/02-definitions">Gemara definitions</a> · Terminology and layers.</li>
+            <li><a href="https://access.redhat.com/security/strategic-approach-compliance">Red Hat's compliance strategy</a> · Internal origin and evidence reuse.</li>
+            <li><a href="https://www.redhat.com/en/resources/product-security-risk-report-2025">Red Hat Product Security Risk Report 2025</a> · Reported implementation milestones.</li>
+            <li><a href="https://complytime.dev/docs/projects/complytime/adrs/0002-gemara-supersedes-oscal-input/">ComplyTime ADR 0002</a> · Choice of Gemara for native inputs.</li>
+            <li><a href="https://complytime.dev/docs/getting-started/">ComplyTime getting-started guide</a> · Public assessment workflow.</li>
+            <li><a href="https://github.com/complytime/complyctl/tree/adb852dea72858fce74d8a111f5440095f443a27">complyctl source snapshot</a> · Actual SDK integration.</li>
+            <li><a href="https://ccc.finos.org/ecosystems/gemara/">FINOS CCC Gemara integration</a> · Catalog compatibility.</li>
+            <li><a href="https://github.com/finos/common-cloud-controls/tree/147af96003dae2ec9fd77c9df4b49ee799607327">CCC source snapshot</a> · Catalog and test relationships.</li>
+            <li><a href="https://www.finos.org/multi-cloud-compliance-tax-ccc-rbc-morgan-stanley">FINOS case study: RBC and Morgan Stanley</a> · Practitioner perspectives and milestones.</li>
+          </ul>
+          <p class="case-note">Research scope: public source material reviewed in December 2026. The catalog relationships and source identifiers were checked against the linked snapshots. The example commands and live infrastructure assessments were not executed for this article. Company-reported outcomes are not independent benchmarks.</p>
+        </section>
+        <div class="guide-end">
+          <h2>Keep exploring Gemara.</h2>
+          <p>Learn how a catalog describes planned outcomes and connects them to other artifacts.</p>
+          <a href="gemara-guidance-catalog.html" class="btn btn-primary">Read the Guidance Catalog guide</a>
+          <a href="writings.html" class="guide-back">More writing →</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</main>
+<div id="copy-status" class="guide-sr-only" role="status" aria-live="polite"></div>
+<footer class="site-footer">
+  <div class="section-inner footer-inner">
+    <span>© <span id="year"></span> Harsh Popat. All rights reserved.</span>
+    <a href="#top">Back to top ↑</a>
+  </div>
+</footer>
+<script src="script.js"></script>
+<script src="gemara-guidance.js"></script>
+</body>
+</html>
