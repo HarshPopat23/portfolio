@@ -1,0 +1,120 @@
+/* The case study builds on the existing Gemara guide. Keep its additions scoped. */
+.case-study-page .case-figure {
+  margin: 26px 0;
+  padding: 20px;
+  background: #fffefa;
+  border: 1px solid #dedbd1;
+  border-radius: 10px;
+}
+.case-study-page .case-node {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  padding: 15px 16px;
+  border: 1px solid #d9dcd8;
+  border-radius: 8px;
+  background: #f7f6f1;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.case-study-page .case-node strong { font-size: .95rem; }
+.case-study-page .case-node span { color: #4c5769; font-size: .83rem; }
+.case-study-page .case-node a { font-size: .78rem; }
+.case-study-page .case-definition { background: #edf1fa; border-color: #c6d3e9; }
+.case-study-page .case-gemara { background: #e9f1e9; border-color: #aec9b6; }
+.case-study-page .case-redhat { background: #f9eeeb; border-color: #e0c4bd; }
+.case-study-page .case-finos { background: #eaf1f7; border-color: #bfd1e1; }
+.case-study-page .case-threat { background: #f9eeeb; border-color: #e0c4bd; }
+.case-study-page .case-control { background: #faf0de; border-color: #dbc99f; }
+.case-study-page .case-hero-figure .case-node { text-align: center; }
+.case-study-page .case-hero-figure { padding: 20px; }
+.case-study-page .case-arrow,
+.case-study-page .case-branch > span {
+  padding: 6px 0;
+  color: #526775;
+  text-align: center;
+  line-height: 1;
+  font-size: 1.25rem;
+}
+.case-study-page .case-branches {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+.case-study-page .case-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.case-study-page .case-branch { display: grid; grid-template-rows: auto 1fr; min-width: 0; }
+.case-study-page .case-figure figcaption {
+  color: #596575;
+  font-size: .79rem;
+  line-height: 1.65;
+  border-top: 1px solid #e3e1d9;
+  padding-top: 13px;
+  margin-top: 16px;
+}
+.case-study-page .case-layers { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.case-study-page .case-layers li {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+  margin: 0;
+  padding: 11px;
+  border-radius: 5px;
+  background: #edf1fa;
+  line-height: 1.5;
+}
+.case-study-page .case-layers li.case-pivot { background: #faf0de; }
+.case-study-page .case-layers li.case-measure { background: #e9f1e9; }
+.case-study-page .case-layers b { font: .9rem/1.8 var(--font-mono); color: #334c65; }
+.case-study-page .case-layers strong { display: block; font-size: .9rem; }
+.case-study-page .case-layers span { display: block; color: #4c5769; font-size: .82rem; }
+.case-study-page .case-trace-link { text-align: center; color: #596575; font-size: .76rem; padding: 7px 0; }
+.case-study-page .case-trace-link span { display: block; font-size: 1rem; }
+.case-study-page .case-trace .case-node code { justify-self: start; }
+.case-study-page .case-callout { margin: 24px 0; padding: 18px 20px; border-left: 3px solid #42745a; background: #eaf1e8; border-radius: 0 6px 6px 0; }
+.case-study-page .case-callout p { margin: 6px 0 0; }
+.case-study-page .case-status { font-size: .78rem; font-weight: 600; color: #695017; }
+.case-study-page .case-positive { color: #24594b; }
+.case-study-page .case-negative { color: #a23e36; }
+.case-study-page .case-note { font-size: .85rem; color: #4c5769; border-top: 1px solid #dedbd1; padding-top: 16px; }
+.case-study-page .guide-end .btn { max-width: 100%; white-space: normal; }
+.case-study-page .guide-code pre:focus-visible { outline-offset: -4px; }
+
+/* A lightweight cover that follows the Writings card pattern without an image request. */
+.writing-card .case-cover {
+  background: #f4f2e9;
+  color: #203b40;
+  border: 1px solid #c8d5ca;
+  border-radius: 8px;
+  display: grid;
+  gap: 14px;
+  padding: 24px 19px;
+  margin-bottom: 16px;
+  text-align: center;
+  min-width: 0;
+}
+.case-cover-label { font: .69rem/1.5 var(--font-mono); color: #24594b; }
+.case-cover > strong { font: 600 clamp(1.12rem, 2vw, 1.42rem)/1.2 var(--font-display); letter-spacing: -.035em; }
+.case-cover-hub {
+  background: #e1eadf;
+  border: 1px solid #abc6b3;
+  border-radius: 5px;
+  margin: 0 auto;
+  padding: 6px 15px;
+  width: max-content;
+  max-width: 100%;
+  font-weight: 600;
+}
+.case-cover-branches { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; position: relative; padding-top: 8px; }
+.case-cover-branches::before { content: ""; position: absolute; top: 0; left: 25%; right: 25%; border-top: 1px solid #839e96; }
+.case-cover-branches > span { padding: 9px 4px; border: 1px solid #c4c9bf; border-radius: 5px; background: #fffefa; font-size: .76rem; font-weight: 600; overflow-wrap: anywhere; }
+.case-cover-branches small { color: #526775; font-size: .69rem; font-weight: 400; }
+@media (max-width: 520px) {
+  .case-study-page .case-figure { padding: 12px; }
+  .case-study-page .case-node { padding: 11px; }
+  .case-study-page .case-three { grid-template-columns: 1fr; }
+  .case-study-page .case-hero-figure { padding: 16px; }
+}
+@media print {
+  .case-study-page .case-figure { break-inside: avoid; }
+}
